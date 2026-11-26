@@ -1,154 +1,791 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAKAF ILMU SYSTEM OTRIS - 2 Bahasa</title>
-<style>
-body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fff;color:#111;line-height:1.6}
-header{background:#0b3d2e;color:#fff;padding:28px 16px;text-align:center}
-main{max-width:900px;margin:0 auto;padding:24px 16px}
-h2{color:#0b3d2e}
-.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}
-button{padding:10px 18px;border:0;border-radius:999px;background:#fff;color:#0b3d2e;font-weight:800;cursor:pointer;margin:4px}
-.download-button{display:inline-block;padding:10px 18px;border-radius:999px;background:#0b3d2e;color:#fff;font-weight:800;text-decoration:none}
-.download-button:hover,.download-button:focus-visible{text-decoration:underline}
-.lang-en{display:none}
-footer{background:#f2f2f2;text-align:center;padding:20px 16px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123D32">
+  <meta name="description" content="WIJOYO KUSUMO. Wakaf Ilmu dan Teknologi. Dari Indonesia untuk Kemanusiaan.">
+  <title>WIJOYO KUSUMO | Wakaf Ilmu dan Teknologi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #123D32;
+      --ivory: #FAF9F5;
+      --gold: #B49A68;
+      --ink: #26352E;
+      --muted: #526159;
+      --line: #D9D9CD;
+      --paper: #FFFEFA;
+      --tint: #EFEEE6;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 7rem; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font: 1rem/1.65 var(--sans); }
+    [hidden] { display: none !important; }
+    a { color: var(--green); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    button { font: inherit; }
+    h1, h2, h3, h4, p { margin: 0; }
+    ul, ol { padding-inline-start: 1.4em; margin-block: .75rem 0; }
+    li + li { margin-block-start: .4em; }
+    h1, h2, h3 { color: var(--green); font-family: var(--serif); font-weight: 500; line-height: 1.08; }
+    h2 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); letter-spacing: -.035em; }
+    h3 { font-size: clamp(1.5rem, 2.7vw, 2rem); letter-spacing: -.025em; }
+    h4 { font-size: 1rem; line-height: 1.3; }
+    code { overflow-wrap: anywhere; }
+
+    .wrap { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+    .skip { position: fixed; inset: .75rem auto auto .75rem; z-index: 3; background: var(--paper); padding: .6rem 1rem; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+
+    .masthead { background: var(--ivory); border-block-end: 1px solid var(--line); position: sticky; inset-block-start: 0; z-index: 2; }
+    .masthead-inner { min-height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .wordmark { font-family: var(--serif); font-weight: 700; font-size: clamp(.9rem, 2.1vw, 1.18rem); letter-spacing: .08em; text-decoration: none; }
+    .languages { display: flex; gap: .2rem; padding: .2rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .languages button { cursor: pointer; color: var(--green); background: transparent; border: 0; border-radius: .26rem; font-size: .875rem; padding: .33rem .7rem; }
+    .languages [aria-pressed="true"] { background: var(--green); color: var(--ivory); }
+    .languages button:focus-visible { outline-color: var(--green); }
+
+    .hero { background: var(--green); color: var(--ivory); overflow: hidden; }
+    .hero-inner { position: relative; min-height: 26rem; padding-block: clamp(4.5rem, 9vw, 8rem); display: flex; align-items: center; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero h1 { color: var(--ivory); font-size: clamp(2.9rem, 7.8vw, 7.1rem); letter-spacing: -.038em; line-height: .97; }
+    .hero-subtitle { color: var(--ivory); font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 2.25rem); margin-block: 1.35rem .35rem; }
+    .hero-tagline { color: #E1D5BA; font-size: clamp(1rem, 1.8vw, 1.14rem); }
+    .hero-mark { position: absolute; width: min(47vw, 34rem); aspect-ratio: 1; inset: 50% -5.5rem auto auto; transform: translateY(-50%) rotate(45deg); border: 1px solid #b49a6866; border-radius: 50% 50% 0 50%; }
+    .hero-mark::before, .hero-mark::after { content: ""; position: absolute; inset: 9%; border: inherit; border-radius: inherit; }
+    .hero-mark::after { inset: 19%; }
+    .hero-rule { width: 4rem; height: 2px; background: var(--gold); margin-block: 1.8rem 1.35rem; }
+
+    .contents { background: var(--ivory); border-block-end: 1px solid var(--line); }
+    .contents ul { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; list-style: none; padding: .55rem 0; margin-block: 0; }
+    .contents li { margin: 0; }
+    .contents a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 600; text-decoration: none; }
+    .contents a:hover { text-decoration: underline; }
+
+    .section { padding-block: clamp(3.25rem, 7vw, 6.1rem); }
+    .section + .section { border-block-start: 1px solid var(--line); }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: clamp(1.4rem, 6vw, 6rem); align-items: start; }
+    .split .section-title { font-size: clamp(2rem, 3.65vw, 3.25rem); }
+    .section-title::after { content: ""; display: block; width: 2.8rem; height: 2px; background: var(--gold); margin-block-start: 1.3rem; }
+    .prose { max-width: 68ch; }
+    .prose > * + * { margin-block-start: 1em; }
+    .letter { font-family: var(--serif); font-size: clamp(1.13rem, 1.65vw, 1.27rem); line-height: 1.62; }
+    .letter .opening { color: var(--green); font-size: 1.17em; }
+    .letter h3 { margin-block-start: 1.45em; font-size: 1.2em; font-weight: 700; }
+    .letter h3 + p { margin-block-start: .45em; }
+    .letter .signature { color: var(--green); border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; font-size: .96em; display: flex; flex-direction: column; }
+    .signature time { color: var(--muted); font-family: var(--sans); font-size: .83em; }
+    .definition { color: var(--muted); max-width: 31ch; margin-block-start: 1.25rem; }
+
+    .catalog { background: var(--tint); }
+    .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-block-start: 2.25rem; }
+    .tech { background: var(--paper); border: 1px solid var(--line); border-block-start: 2px solid var(--gold); padding: clamp(1.25rem, 3.15vw, 2.4rem); display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+    .tech-title { display: flex; gap: .8rem; align-items: center; }
+    .tech-title h3 { min-width: 0; overflow-wrap: anywhere; }
+    .tech-icon { display: inline-grid; place-items: center; width: 2.65rem; height: 2.65rem; flex: 0 0 2.65rem; border: 1px solid var(--gold); color: var(--green); font: 1.37rem/1 Georgia, serif; }
+    .tech-subtitle { margin-block-start: .55rem; color: var(--muted); font-size: .94rem; }
+    .requirements { color: var(--muted); font-size: .9rem; }
+    .requirements strong { color: var(--ink); }
+    .distribution { color: var(--green); font-size: .9rem; font-weight: 700; }
+    .distribution::before { content: ""; display: inline-block; width: .54rem; height: .54rem; margin-inline-end: .5rem; background: var(--gold); border-radius: 50%; }
+    .distribution.available::before { background: var(--green); }
+    .actions { display: grid; justify-items: start; gap: .6rem; margin-block-start: auto; }
+    .action-links { display: flex; flex-wrap: wrap; gap: .45rem .7rem; }
+    .action { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem .8rem; font-size: .875rem; font-weight: 650; color: var(--green); background: var(--paper); border: 1px solid var(--line); border-radius: .24rem; }
+    .action.primary { color: var(--ivory); background: var(--green); border-color: var(--green); text-decoration: none; }
+    .action.primary:hover { text-decoration: underline; }
+    .action.primary:focus-visible { outline-color: var(--green); }
+    .action:disabled { color: var(--muted); background: var(--tint); cursor: default; }
+
+    details { border-block-end: 1px solid var(--line); }
+    h3 + details { border-block-start: 1px solid var(--line); }
+    details summary { cursor: pointer; min-height: 3rem; padding: .8rem .45rem; color: var(--green); font-weight: 650; overflow-wrap: anywhere; }
+    details summary::marker { color: var(--green); }
+    details[open] summary { background: var(--tint); }
+    .detail-content { padding: 1rem .45rem 1.35rem; }
+    .detail-content > * + * { margin-block-start: .75rem; }
+    .detail-content ol, .detail-content ul { padding-inline-start: 1.3rem; }
+    .documentation { display: grid; gap: 1.9rem; }
+    .documentation h3 { margin-block-end: .8rem; }
+
+    .trust { background: var(--tint); }
+    .evidence-card { padding: clamp(1.3rem, 3vw, 2rem); border-inline-start: 3px solid var(--gold); background: var(--paper); }
+    .continuity { background: var(--green); color: var(--ivory); }
+    .continuity h2 { color: var(--ivory); }
+    .continuity p { font: clamp(1.18rem, 2vw, 1.55rem)/1.5 var(--serif); max-width: 47ch; }
+    .site-footer { background: var(--ivory); padding-block: 3rem; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; align-items: start; }
+    .footer-identity { color: var(--green); }
+    .footer-identity h2 { font-size: 1.6rem; }
+    .footer-identity p { margin-block-start: .35rem; }
+    .footer-blessing { color: var(--muted); font-family: var(--serif); font-size: 1.1rem; }
+    .footer-blessing p + p { margin-block-start: .5rem; }
+
+    @media (max-width: 56rem) {
+      .split { grid-template-columns: 1fr; }
+      .hero-mark { inset-inline-end: -4rem; }
+    }
+
+    @media (max-width: 41rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero-inner { min-height: 22rem; }
+      .hero-mark { width: 18rem; inset-inline-end: -9rem; opacity: .75; }
+      .contents ul { gap: .15rem 1rem; }
+      .contents a { font-size: .86rem; }
+      .catalog-grid, .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 23rem) {
+      .hero h1 { font-size: 2.6rem; }
+      .masthead-inner { gap: .4rem; }
+      .languages button { padding-inline: .48rem; }
+    }
+
+    @media print {
+      .masthead, .contents, .skip { display: none; }
+      .hero, .continuity { background: white; color: black; }
+      .hero h1, .hero-subtitle, .hero-tagline, .continuity h2 { color: black; }
+      .hero-inner, .section { min-height: 0; padding-block: 1.5rem; }
+      .hero-mark { display: none; }
+      .tech { break-inside: avoid; }
+    }
+  </style>
 </head>
-<body>
-<header>
-<h1>WAKAF ILMU SYSTEM OTRIS</h1>
-<p>1 Website, 2 Bahasa, Untuk Dunia</p>
-<p>Rabu, 25 November 2026 - Hanif Ahdi Fiddini</p>
-<div>
-<button onclick="showLang('id')">Indonesia</button>
-<button onclick="showLang('en')">English</button>
-</div>
-</header>
-<main>
-<div class="lang-id">
-<section class="card"><h2>1. Niat Waqaf</h2><p>YA ALLAH SAYA BERNIAT MEWAKAFKAN ILMU SYSTEM YANG ENGKAU TITIPKAN KEPADA SAYA, HARI INI RABU 25 NOV 2026, SAYA AKAN WAKAFKAN.</p><p>Saya Hanif Ahdi Fiddini mewakafkan ilmu system RS dan Klinik OTRIS, beserta installer, source code, manual, dan pengetahuannya.</p><p>Waqaf ini untuk Allah SWT, untuk ayah Hadi Wijoyo Kusumo, untuk ibu Jasmi Atin, untuk saya sendiri, untuk ketiga putri saya, dan untuk istri saya. Bukan untuk cari hidup, bukan untuk jualan, bukan untuk perkara. Untuk ayah, biar ayah dapat kiriman pahala terus, dari ilmu yang dipakai orang. Untuk ibu Jasmi Atin, biar ibu dapat pahala terus, karena ibu yang melahirkan saya, yang membesarkan saya, yang mendoakan saya, dari kecil sampai saya jadi seperti sekarang. Kalau tidak ada ibu, tidak ada saya, tidak ada ilmu ini, tidak ada website ini. Untuk saya sendiri, biar kalau saya sudah tidak ada, ilmu ini tetap hidup, tidak mati bareng saya. Untuk ketiga putri saya, biar putri saya punya peninggalan yang baik dari ayahnya, bukan peninggalan harta yang habis, tapi peninggalan ilmu yang bermanfaat. Untuk istri saya, biar istri saya ikut dapat pahala dari waqaf ini, karena istri saya yang temani saya waktu susah, waktu bisnis ditutup di segala sisi, waktu saya ditekan. Siapa pun boleh pakai untuk kebaikan, untuk rumah sakit, untuk klinik, untuk menolong orang sakit. Saya ikhlas, saya lepas, Allah yang jaga dan Allah yang ganti.</p></section>
-<section class="card"><h2>2. Ini System Apa</h2><p>OTRIS adalah system manajemen Rumah Sakit dan Klinik. Bukan alat medis. System pencatatan, pengelola, dan bukti kerja, supaya kerja tertib, cepat, dan tercatat.</p><p>Alur RS 6 langkah: Pendaftaran, Pemeriksaan, Penunjang Laboratorium dan Radiologi, Farmasi, Rawat Inap dan IGD, Billing dan Laporan.</p><p>Klinik: versi sederhana, pendaftaran, antrian poli, rekam medis, farmasi, kasir, laporan harian.</p></section>
-<section class="card"><h2>3. RS - 12 Modul</h2><p>Pendaftaran, Rawat Jalan, Rawat Inap, IGD, Rekam Medis, Keperawatan, Farmasi, Laboratorium, Radiologi, Billing Kasir, Kamar Bed, Laporan Dashboard.</p></section>
-<section class="card"><h2>4. Klinik - 6 Modul</h2><p>Pendaftaran, Antrian Poli, Rekam Medis, Farmasi, Kasir, Laporan Harian.</p></section>
-<section class="card"><h2>5. Volume 1 Khusus Kejati - Webukti</h2><p>Volume 1 Khusus Kejati ada di website ini juga. Setiap bukti ada kode EC dan QR ke webukti. Tekanan dulu, baru uang. Bukti tekanan ada tanggal, chat, dan QR.</p></section>
-<section class="card"><h2>6. Yang Diwakafkan</h2><p>Ilmu system ini, installer RS dan Klinik, source code, manual, cara buat webukti, cara buat Volume 1, ilmu Pemecah Batu, memecahkan masalah tidak menghindari masalah. Biar ilmu ini hidup, tidak mati bareng saya.</p></section>
-<section class="card">
-  <h2>7. Untuk Siapa dan Untuk Apa</h2>
-  <p>Wakaf ini saya niatkan untuk Allah, untuk ayah Hadi Wijoyo Kusumo, untuk ibu Jasmi Atin, untuk saya sendiri, untuk ketiga putri saya, dan untuk istri saya.</p>
-  <p>Untuk Allah, biar jadi amal yang jalan terus, tidak putus.</p>
-  <p>Untuk ayah Hadi Wijoyo Kusumo, biar ayah dapat kiriman pahala terus, dari ilmu yang dipakai orang.</p>
-  <p>Untuk ibu Jasmi Atin, biar ibu dapat pahala terus, karena ibu yang melahirkan saya, yang membesarkan saya, yang mendoakan saya, dari kecil sampai saya jadi seperti sekarang. Kalau tidak ada ibu, tidak ada saya, tidak ada ilmu ini.</p>
-  <p>Untuk saya sendiri, biar kalau saya sudah tidak ada, ilmu ini tetap hidup, tidak mati bareng saya.</p>
-  <p>Untuk ketiga putri saya, biar putri saya punya peninggalan yang baik dari ayahnya, bukan peninggalan harta yang habis, tapi peninggalan ilmu yang bermanfaat.</p>
-  <p>Untuk istri saya, biar istri saya ikut dapat pahala dari wakaf ini, karena istri saya yang temani saya waktu susah, waktu bisnis ditutup di segala sisi, waktu saya ditekan.</p>
-  <p>Wakaf ini untuk apa, wakaf ini untuk biar ilmu OTRIS RS 12 modul dan klinik 6 modul tidak mati, biar dipakai rumah sakit dan klinik untuk nolong orang sakit, biar perawat dan dokter tidak susah lagi, biar pasien dilayani cepat dan aman. Ilmu ini saya kerjakan 18 jam sehari lebih dari 1 tahun, sekarang saya lepas untuk manusia semua, untuk keluarga saya dulu, baru untuk manusia semua.</p>
-</section>
-<section class="card">
-  <h2>8. Aturan Terima Tamu</h2>
-  <ul>
-    <li>Tamu harus kenalkan diri, dari mana, untuk apa.</li>
-    <li>Tamu tidak boleh jual ilmu ini.</li>
-    <li>Tamu tidak boleh ngaku ilmu ini buatannya.</li>
-    <li>Tamu harus pakai untuk pasien, untuk manusia.</li>
-    <li>Tamu harus catat di buku tamu Trust House.</li>
-    <li>Kalau mau pakai untuk RS, harus lewat pintu, tidak boleh loncat pagar.</li>
-  </ul>
-  <p>Wakaf artinya ilmu dibuka untuk manfaat, bukan dibuka untuk dicuri.</p>
-</section>
-<section class="card">
-  <h2>9. Download Installer</h2>
-  <p>Installer OTRIS RS dan Klinik ini disediakan untuk menghimpun orang yang ingin menggunakan ilmu wakaf dengan mengikuti Aturan Terima Tamu di bagian 8. Paket ini menyiapkan struktur folder untuk modul RS dan Klinik.</p>
-  <p>Website ini satu saja. Ketiga putri saya merawatnya sebagai amanah.</p>
-  <p><a class="download-button" href="OTRIS-RS-KLINIK-WAKAF.zip" download>Unduh Installer RS dan Klinik</a></p>
-</section>
-<section class="card">
-  <h2>10. Pemecah Batu</h2>
-  <p>Ilmu Pemecah Batu mengajarkan cara menghadapi dan memecahkan masalah. Cari penyebabnya, uji solusinya, dan catat hasilnya.</p>
-  <p>Installer dan panduan pemasangan tersedia di repo ini dalam <a href="RUMAH-INSTALL.zip" download>paket RUMAH-INSTALL.zip</a>. Tamu yang ingin menggunakannya harus mengikuti Aturan Terima Tamu di bagian 8.</p>
-</section>
-<section class="card">
-  <h2>11. P dan P 15 Menit</h2>
-  <p>P dan P 15 Menit dirancang untuk menghubungkan monitor pasien lintas merek secara plug and play, dengan target siap terhubung dalam 15 menit. Rancangannya menggunakan WiFi untuk koneksi tanpa kabel data, dengan dukungan TCP, MQTT, dan HTTP.</p>
-  <p>Tamu yang ingin menggunakannya harus mengikuti Aturan Terima Tamu di bagian 8.</p>
-</section>
-<section class="card">
-  <h2>12. RUMAH</h2>
-  <p>RUMAH Local First Ecosystem menyimpan dan mengolah data di perangkat lokal untuk menjaga keamanannya. RUMAH dapat berfungsi tanpa koneksi internet.</p>
-  <p>Ketiga putri saya merawat RUMAH sebagai amanah.</p>
-</section>
-</div>
-<div class="lang-en">
-<section class="card"><h2>1. Waqf Intention</h2><p>O ALLAH, I INTEND TO ENDOW THE SYSTEM KNOWLEDGE YOU ENTRUSTED TO ME, TODAY WEDNESDAY 25 NOV 2026, I WILL ENDOW IT.</p><p>I, Hanif Ahdi Fiddini, endow the OTRIS Hospital and Clinic System knowledge, with installer, source code, manual, and its knowledge.</p><p>This waqf is for Allah SWT, for my father Hadi Wijoyo Kusumo, for my mother Jasmi Atin, for myself, for my three daughters, and for my wife. Not for making a living, not for selling, not for a legal case. For my father, so my father keeps receiving reward, from knowledge used by people. For my mother Jasmi Atin, so my mother keeps receiving reward, because my mother gave birth to me, raised me, prayed for me, from childhood until I became who I am now. Without my mother, there is no me, no knowledge, no website. For myself, so if I am gone, this knowledge stays alive, does not die with me. For my three daughters, so my daughters have a good inheritance from their father, not inheritance of money that runs out, but inheritance of useful knowledge. For my wife, so my wife shares the reward of this waqf, because my wife stayed with me in hardship, when business was closed from all sides, when I was pressured. Anyone may use it for good, for hospitals, for clinics, for helping sick people. I am sincere, I release it, Allah guards it and Allah replaces it.</p></section>
-<section class="card"><h2>2. What Is This System</h2><p>OTRIS is a Hospital and Clinic Management System. Not a medical device. A recording, management, and evidence system, so work is orderly, fast, and recorded.</p><p>Hospital flow, 6 steps: Registration, Examination, Laboratory and Radiology Support, Pharmacy, Inpatient and Emergency, Billing and Reporting.</p><p>Clinic: simple version, registration, polyclinic queue, medical record, pharmacy, cashier, daily report.</p></section>
-<section class="card"><h2>3. Hospital - 12 Modules</h2><p>Registration, Outpatient, Inpatient, Emergency, Medical Record, Nursing, Pharmacy, Laboratory, Radiology, Billing Cashier, Room Bed, Report Dashboard.</p></section>
-<section class="card"><h2>4. Clinic - 6 Modules</h2><p>Registration, Polyclinic Queue, Medical Record, Pharmacy, Cashier, Daily Report.</p></section>
-<section class="card"><h2>5. Volume 1 for Prosecutor - Web Evidence</h2><p>Volume 1 for Prosecutor is in this same website. Every evidence has an EC code and a QR to web evidence. Pressure first, then money. Pressure evidence has date, chat, and QR.</p></section>
-<section class="card"><h2>6. What Is Endowed</h2><p>This system knowledge, Hospital and Clinic installer, source code, manual, how to make web evidence, how to make Volume 1, Pemecah Batu knowledge, solving problems not avoiding problems. So this knowledge lives, it does not die with me.</p></section>
-<section class="card">
-  <h2>7. For Whom and For What</h2>
-  <p>I intend this waqf for Allah, for my father Hadi Wijoyo Kusumo, for my mother Jasmi Atin, for myself, for my three daughters, and for my wife.</p>
-  <p>For Allah, so it becomes a lasting act of charity.</p>
-  <p>For my father Hadi Wijoyo Kusumo, so he continues to receive rewards as people use this knowledge.</p>
-  <p>For my mother Jasmi Atin, so she continues to receive rewards. She gave birth to me, raised me, and prayed for me from childhood until I became who I am today. Without my mother, there would be no me and no knowledge to share.</p>
-  <p>For myself, so this knowledge lives on after I am gone.</p>
-  <p>For my three daughters, so they inherit useful knowledge from their father, something that will benefit them long after money would have run out.</p>
-  <p>For my wife, so she shares in the rewards of this waqf. She stood by me through hardship, when my business was closed on all sides and I was under pressure.</p>
-  <p>The purpose of this waqf is to keep the knowledge behind the 12 OTRIS hospital modules and 6 clinic modules alive. Hospitals and clinics can use it to help people who are ill, make work easier for nurses and doctors, and give patients prompt, safe care. I worked on this knowledge 18 hours a day for more than a year. I now share it with my family first and then with everyone.</p>
-</section>
-<section class="card">
-  <h2>8. Guest Rules</h2>
-  <ul>
-    <li>Guests must introduce themselves, say where they are from, and explain why they are here.</li>
-    <li>Guests must not sell this knowledge.</li>
-    <li>Guests must not claim that they created this knowledge.</li>
-    <li>Guests must use this knowledge to help patients and serve people.</li>
-    <li>Guests must sign the Trust House guestbook.</li>
-    <li>Anyone who wants to use this knowledge in a hospital must go through the door and must not jump the fence.</li>
-  </ul>
-  <p>Waqf makes knowledge available for people's benefit. It gives no one permission to steal it.</p>
-</section>
-<section class="card">
-  <h2>9. Download Installer</h2>
-  <p>This OTRIS Hospital and Clinic installer brings together people who want to use the endowed knowledge and follow the Guest Rules in section 8. The package sets up the folder structure for the hospital and clinic modules.</p>
-  <p>There is only one website. My three daughters have been entrusted with maintaining it.</p>
-  <p><a class="download-button" href="OTRIS-RS-KLINIK-WAKAF.zip" download>Download the Hospital and Clinic Installer</a></p>
-</section>
-<section class="card">
-  <h2>10. Pemecah Batu</h2>
-  <p>Pemecah Batu teaches people to face problems directly and solve them. Find the cause, test the solution, and record the results.</p>
-  <p>The installer and installation guide are available in this repository in the <a href="RUMAH-INSTALL.zip" download>RUMAH-INSTALL.zip package</a>. Guests who want to use it must follow the Guest Rules in section 8.</p>
-</section>
-<section class="card">
-  <h2>11. P and P 15 Minutes</h2>
-  <p>P and P 15 Minutes is designed for plug-and-play integration of patient monitors across brands, with a target setup time of 15 minutes. The design uses WiFi to connect without data cables and supports TCP, MQTT, and HTTP.</p>
-  <p>Guests who want to use it must follow the Guest Rules in section 8.</p>
-</section>
-<section class="card">
-  <h2>12. RUMAH</h2>
-  <p>The RUMAH Local First Ecosystem stores and processes data on the local device to help keep it secure. RUMAH can run without an internet connection.</p>
-  <p>My three daughters have been entrusted with maintaining RUMAH.</p>
-</section>
-</div>
-</main>
-<footer><p>Pemecah Batu, memecahkan masalah, tidak menghindari masalah. Bukti berbicara, bukan bicara.</p><p>Stone Breaker, solving problems, not avoiding problems. Evidence speaks, not talk.</p></footer>
-<script>
-function showLang(l){
-  var idEls = document.querySelectorAll('.lang-id');
-  var enEls = document.querySelectorAll('.lang-en');
-  var i = 0;
-  if(l === 'id'){
-    for(i = 0; i < idEls.length; i++){ idEls[i].style.display = 'block'; }
-    for(i = 0; i < enEls.length; i++){ enEls[i].style.display = 'none'; }
-  } else {
-    for(i = 0; i < idEls.length; i++){ idEls[i].style.display = 'none'; }
-    for(i = 0; i < enEls.length; i++){ enEls[i].style.display = 'block'; }
-  }
-  document.documentElement.lang = l;
-}
-showLang('id');
-</script>
+<body id="top">
+  <a class="skip" id="skip-link" href="#content">Lewati ke isi</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top">WIJOYO KUSUMO</a>
+      <div class="languages" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-language="id" lang="id" aria-pressed="true" aria-controls="panel-id">Indonesia</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false" aria-controls="panel-en">English</button>
+      </div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <div id="panel-id" lang="id" data-panel="id">
+      <header class="hero">
+        <div class="wrap hero-inner">
+          <span class="hero-mark" aria-hidden="true"></span>
+          <div class="hero-copy">
+            <h1>WIJOYO KUSUMO</h1>
+            <p class="hero-subtitle">Wakaf Ilmu dan Teknologi</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-tagline">Dari Indonesia untuk Kemanusiaan</p>
+          </div>
+        </div>
+      </header>
+      <nav class="contents" aria-label="Isi halaman">
+        <ul class="wrap">
+          <li><a href="#id-intent">Niat Wakaf</a></li>
+          <li><a href="#id-catalog">Katalog</a></li>
+          <li><a href="#id-documentation">Panduan</a></li>
+          <li><a href="#id-terms">Ketentuan</a></li>
+          <li><a href="#id-trust">Trust House</a></li>
+          <li><a href="#id-evidence">Evidence Center</a></li>
+          <li><a href="#id-continuity">Keberlanjutan</a></li>
+        </ul>
+      </nav>
+
+      <section class="section" id="id-intent" aria-labelledby="id-intent-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="id-intent-title">Niat dan Amanah Wakaf</h2>
+          <div class="prose letter" id="founder-id">
+            <p class="opening"><strong>Bismillahirrahmanirrahim.</strong></p>
+            <p>Segala puji bagi Allah SWT atas segala nikmat, kesempatan, dan sedikit ilmu yang telah dititipkan kepada saya.</p>
+            <p>Dengan segala keterbatasan dan kekurangan, saya berniat mewakafkan ilmu ini semata-mata karena Allah SWT. Semoga apa yang sedikit ini dapat memberikan manfaat bagi sesama dan menjadi amal jariyah yang tidak terputus.</p>
+            <h3>Untuk Ayah, Hadi Wijoyo Kusumo</h3>
+            <p>Semoga Allah menerima niat wakaf ini sebagai salah satu bentuk bakti seorang anak kepada ayahnya. Semoga setiap manfaat yang lahir dari ilmu ini menjadi jalan kebaikan bagi beliau.</p>
+            <h3>Untuk Ibu, Jasmi Atin</h3>
+            <p>Teruntuk ibu yang telah melahirkan, membesarkan, merawat, dan senantiasa mendoakan saya.</p>
+            <p>Tidak ada yang mampu membalas kasih sayang dan doa seorang ibu. Semoga Allah berkenan menjadikan setiap manfaat dari wakaf ini sebagai tambahan pahala bagi beliau.</p>
+            <h3>Untuk Diri Saya</h3>
+            <p>Semoga Allah mengampuni segala kekurangan dan kesalahan saya.</p>
+            <p>Saya hanya berharap ilmu yang dititipkan kepada saya tidak berhenti ketika usia saya berakhir. Semoga Allah memberikan kesempatan kepada orang lain untuk mempelajari, memperbaiki, dan meneruskannya menjadi sesuatu yang lebih bermanfaat.</p>
+            <h3>Untuk Ketiga Putri Saya</h3>
+            <p>Ayah hanya ingin menitipkan sedikit ilmu dan sebuah pesan: jagalah amanah, rendah hatilah dalam menjalani kehidupan, dan berusahalah memberikan manfaat kepada sesama.</p>
+            <p>Semoga Allah membimbing kalian dalam merawat dan meneruskan kebaikan ini.</p>
+            <h3>Untuk Istri Saya</h3>
+            <p>Terima kasih atas kesabaran, doa, dan kesediaannya mendampingi saya dalam suka maupun duka.</p>
+            <p>Semoga Allah membalas setiap kebaikannya dan memberikan bagian pahala dari setiap manfaat yang lahir melalui wakaf ini.</p>
+            <h3>Untuk Sesama Manusia</h3>
+            <p>Semoga ilmu ini dapat dipelajari dan dimanfaatkan oleh siapa saja yang membutuhkannya, tanpa membedakan bangsa, bahasa, maupun latar belakang.</p>
+            <p>Apabila terdapat kebaikan di dalamnya, segala puji bagi Allah. Apabila terdapat kekurangan dan kesalahan, itu berasal dari keterbatasan saya.</p>
+            <p>Saya memohon kepada Allah agar menjaga niat ini dari kesombongan, riya, dan keinginan untuk mendapatkan pujian.</p>
+            <p>Semoga Allah menerima wakaf ini, meridai setiap langkahnya, dan menjadikannya jalan kebaikan bagi sesama.</p>
+            <p><strong>Aamiin ya Rabbal ‘alamin.</strong></p>
+            <div class="signature">
+              <p>Hanif Ahdi Fiddini</p>
+              <time datetime="2026-11-25">Indonesia, 25 November 2026</time>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section catalog" id="id-catalog" aria-labelledby="id-catalog-title">
+        <div class="wrap">
+          <h2 class="section-title" id="id-catalog-title">Katalog Teknologi Wakaf</h2>
+          <div class="catalog-grid">
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">◎</span><h3>PEMECAH BATU</h3></div>
+                <p class="tech-subtitle" lang="en">Engineering Problem-Solving System</p>
+              </header>
+              <p>Metode untuk menghadapi masalah teknik, menemukan akar penyebabnya, menguji perbaikan, dan mencatat bukti yang bisa diperiksa kembali. Cocok untuk teknisi, tim TI, pelajar, dan pengelola sistem.</p>
+              <p class="requirements"><strong>Persyaratan</strong> · Python 3, browser, dan terminal dengan <code>sh</code>.</p>
+              <p class="distribution available">Alat dan contoh tersedia dalam paket RUMAH.</p>
+              <div class="actions">
+                <a class="action primary" href="RUMAH-INSTALL.zip" download>Unduh Installer RUMAH</a>
+                <div class="action-links">
+                  <a class="action" href="#id-pemecah-guide">Panduan Instalasi</a>
+                  <a class="action" href="#id-pemecah-tech">Dokumentasi Teknis</a>
+                </div>
+              </div>
+            </article>
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">⇄</span><h3>PLUG &amp; PLAY 15 MINUTES</h3></div>
+                <p class="tech-subtitle" lang="en">Brand-Agnostic Medical Device Integration</p>
+              </header>
+              <p>Pendekatan untuk mengintegrasikan data monitor pasien lintas merek melalui antarmuka yang terdokumentasi. Kesesuaian model, jaringan, dan format data diperiksa sebelum hasil integrasi dapat digunakan.</p>
+              <p class="requirements"><strong>Persyaratan</strong> · Profil perangkat, penerima uji, dan jaringan yang diizinkan.</p>
+              <p class="distribution">Installer publik belum terverifikasi.</p>
+              <div class="actions">
+                <button class="action" type="button" disabled>Unduh Installer</button>
+                <div class="action-links">
+                  <a class="action" href="#id-pnp-guide">Panduan Instalasi</a>
+                  <a class="action" href="#id-pnp-tech">Dokumentasi Teknis</a>
+                </div>
+              </div>
+            </article>
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">⌂</span><h3>RUMAH</h3></div>
+                <p class="tech-subtitle" lang="en">Local First Ecosystem</p>
+              </header>
+              <p>Ruang kerja lokal untuk menerima permintaan, menyimpan hasil dan tanda terima, serta mencari pengetahuan terverifikasi. Data tersimpan di SQLite pada perangkat pengguna.</p>
+              <p class="requirements"><strong>Persyaratan</strong> · Python 3, browser, terminal dengan <code>sh</code>, dan port lokal 8080.</p>
+              <p class="distribution available">Paket RUMAH-INSTALL.zip tersedia.</p>
+              <div class="actions">
+                <a class="action primary" href="RUMAH-INSTALL.zip" download>Unduh Installer</a>
+                <div class="action-links">
+                  <a class="action" href="#id-rumah-guide">Panduan Instalasi</a>
+                  <a class="action" href="#id-rumah-tech">Dokumentasi Teknis</a>
+                </div>
+              </div>
+            </article>
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">▤</span><h3>OTRIS</h3></div>
+                <p class="tech-subtitle">Sistem Manajemen Rumah Sakit dan Klinik</p>
+              </header>
+              <p>Satu sistem manajemen dan pencatatan untuk rumah sakit dan klinik, dengan 12 modul RS dan 6 modul Klinik.</p>
+              <p class="requirements"><strong>Persyaratan</strong> · Akan disertakan dalam paket aplikasi resmi.</p>
+              <p class="distribution">Installer dalam persiapan.</p>
+              <div class="actions">
+                <button class="action" type="button" disabled>Unduh Installer</button>
+                <div class="action-links">
+                  <a class="action" href="#id-otris-guide">Panduan Instalasi</a>
+                  <a class="action" href="#id-otris-tech">Dokumentasi Teknis</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="id-documentation" aria-labelledby="id-documentation-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="id-documentation-title">Dokumentasi dan Panduan</h2>
+          <div class="documentation">
+            <div>
+              <h3>Pemecah Batu</h3>
+              <details id="id-pemecah-guide">
+                <summary>Panduan Instalasi</summary>
+                <div class="detail-content">
+                  <p>Siapkan Python 3, browser, dan terminal yang mendukung <code>sh</code>. Unduh dan ekstrak paket RUMAH, lalu ikuti langkah <a href="#id-rumah-guide">pemasangan RUMAH</a>. Paket bersama ini menyediakan alat dan contoh alur kerja Pemecah Batu.</p>
+                  <p>Buka basis pengetahuan lokal dan mulai dengan contoh pemeriksaan jaringan atau printer. Gunakan lingkungan dan data uji yang diizinkan.</p>
+                </div>
+              </details>
+              <details id="id-pemecah-tech">
+                <summary>Dokumentasi Teknis</summary>
+                <div class="detail-content">
+                  <ol>
+                    <li>Catat gejala, kondisi, dan hasil yang diharapkan. Susun dugaan akar penyebab dari pengamatan.</li>
+                    <li>Lakukan pemeriksaan yang relevan. Contoh paket mencakup pemeriksaan koneksi lokal dan peninjauan log.</li>
+                    <li>Uji perbaikan dan ulangi pengukuran. Bandingkan hasil dengan kondisi awal dan catat bukti, waktu, serta kesimpulannya.</li>
+                  </ol>
+                  <p>Paket menyediakan pencarian knowledge lokal, pencatatan hasil dan tanda terima, serta skrip pemeriksaan integritas paket. Diagnosis dan keputusan perbaikan tetap dilakukan pengguna.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>Plug &amp; Play 15 Minutes</h3>
+              <details id="id-pnp-guide">
+                <summary>Panduan Instalasi dan Uji Konektivitas</summary>
+                <div class="detail-content">
+                  <p>Installer publik belum terverifikasi. Gunakan langkah berikut untuk menyiapkan evaluasi bersama tim teknik dan TI fasilitas.</p>
+                  <ol>
+                    <li>Catat model, firmware, antarmuka, format keluaran, dan cara sambung yang diizinkan dari dokumentasi produsen.</li>
+                    <li>Siapkan gateway atau penerima uji, jaringan yang diizinkan, dan alamat serta port sesuai profil perangkat. Gunakan Wi-Fi tanpa kabel data bila perangkat dan jaringan mendukungnya.</li>
+                    <li>Pasang atau konfigurasikan komponen yang telah disetujui sesuai dokumentasinya. Uji satu perangkat dengan data simulasi dan pastikan penerima mendapatkan pesan yang diharapkan.</li>
+                  </ol>
+                </div>
+              </details>
+              <details id="id-pnp-tech">
+                <summary>Dokumentasi Teknis dan Batasan</summary>
+                <div class="detail-content">
+                  <p>Interoperabilitas memakai antarmuka dan pemetaan data yang terdokumentasi. Implementasi yang ditinjau mencakup penerima HL7/MLLP melalui TCP dan antarmuka HTTP. MQTT memerlukan broker dan uji tersendiri pada konfigurasi yang akan dipakai. Pilih transport berdasarkan bukti uji pada profil perangkat.</p>
+                  <p>Bandingkan identitas sumber, parameter, satuan, waktu, dan kelengkapan data dengan keluaran perangkat. Simpan catatan pengujian serta hasil saat koneksi terputus dan pulih.</p>
+                  <p>15 menit adalah target untuk konfigurasi yang sudah disiapkan. Persetujuan penggunaan klinis dan kompatibilitas memerlukan validasi model, konfigurasi, dan lingkungan terkait. Katalog ini menyajikan panduan evaluasi teknik.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>RUMAH</h3>
+              <details id="id-rumah-guide">
+                <summary>Panduan Instalasi</summary>
+                <div class="detail-content">
+                  <p>Siapkan Python 3, terminal dengan <code>sh</code>, browser, akses tulis ke folder pengguna, dan port lokal 8080 yang tersedia.</p>
+                  <ol>
+                    <li>Unduh <a href="RUMAH-INSTALL.zip" download>RUMAH-INSTALL.zip</a> dan ekstrak arsip.</li>
+                    <li>Dari folder hasil ekstraksi, jalankan <code>sh INSTALL.sh</code>. Skrip menyalin berkas ke <code>~/RUMAH</code> dan menjalankan layanan lokal.</li>
+                    <li>Buka <code>http://127.0.0.1:8080</code> di browser pada perangkat yang sama.</li>
+                  </ol>
+                </div>
+              </details>
+              <details id="id-rumah-tech">
+                <summary>Dokumentasi Teknis dan Cara Penggunaan</summary>
+                <div class="detail-content">
+                  <p>RUMAH menjalankan antarmuka browser melalui layanan Python yang mendengarkan di <code>127.0.0.1</code>. Permintaan, hasil, dan knowledge lokal disimpan di <code>rumah.db</code>. Pengguna mengendalikan perangkat dan penyimpanan cadangannya.</p>
+                  <p>Ajukan permintaan dari antarmuka, lihat tanda terima dan hasil di kotak masuk, lalu cari pengetahuan terverifikasi untuk pekerjaan berikutnya. Fungsi lokal ini dapat berjalan tanpa internet setelah paket tersedia dan Python terpasang.</p>
+                  <p>Paket mencakup antarmuka, basis pengetahuan awal, dan pemeriksa paket. Ketiga putri saya menerima amanah untuk merawat dan meneruskan RUMAH.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>OTRIS</h3>
+              <details id="id-otris-guide">
+                <summary>Panduan Instalasi</summary>
+                <div class="detail-content">
+                  <p>Installer dalam persiapan. Persyaratan dan langkah instalasi aplikasi akan mengikuti paket resmi. Arsip struktur folder yang ada di repo mendokumentasikan rancangan modul.</p>
+                </div>
+              </details>
+              <details id="id-otris-tech">
+                <summary>Dokumentasi Teknis dan Cakupan Modul</summary>
+                <div class="detail-content">
+                  <p>OTRIS mencatat dan mengelola alur kerja dari pendaftaran hingga laporan. Alur RS meliputi pendaftaran, pemeriksaan, penunjang laboratorium dan radiologi, farmasi, rawat inap dan IGD, serta billing dan laporan.</p>
+                  <p><strong>12 modul RS</strong></p>
+                  <p>Pendaftaran, Rawat Jalan, Rawat Inap, IGD, Rekam Medis, Keperawatan, Farmasi, Laboratorium, Radiologi, Billing dan Kasir, Kamar dan Bed, serta Laporan dan Dashboard.</p>
+                  <p><strong>6 modul Klinik</strong></p>
+                  <p>Pendaftaran, Antrean Poli, Rekam Medis, Farmasi, Kasir, dan Laporan Harian.</p>
+                  <p>Cakupan ini menjelaskan rancangan sistem administrasi. Uji instalasi dan validasi operasional membutuhkan paket aplikasi resmi.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="id-terms" aria-labelledby="id-terms-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="id-terms-title">Ketentuan Pemanfaatan Wakaf</h2>
+          <div class="prose">
+            <p>Penerima wakaf diharapkan memanfaatkan ilmu ini untuk kebaikan, termasuk untuk membantu pasien dan masyarakat.</p>
+            <ul>
+              <li>Perkenalkan identitas, asal atau afiliasi, serta tujuan penggunaan.</li>
+              <li>Hormati sumber dan asal-usul ilmu. Cantumkan asal karya dan hindari mengakuinya sebagai karya sendiri.</li>
+              <li>Jangan memperjualbelikan ilmu yang diwakafkan.</li>
+              <li>Ikuti prosedur penerimaan dan catat kunjungan melalui <a href="#id-trust">Trust House</a>. Untuk penggunaan di rumah sakit, tempuh jalur resmi fasilitas.</li>
+              <li>Penuhi persyaratan keselamatan dan regulasi yang berlaku sesuai tujuan penggunaan.</li>
+            </ul>
+            <p>Ilmu diwakafkan. Tenaga dan jasa profesional dapat dihargai secara terpisah.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section trust" id="id-trust" aria-labelledby="id-trust-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="id-trust-title">Trust House</h2>
+          <div class="prose">
+            <p>Trust House adalah jalur penerimaan wakaf. Catat nama, asal atau afiliasi, dan tujuan penggunaan di buku tamu melalui pengelola Trust House. Untuk pemanfaatan di rumah sakit, sertakan rencana penggunaan dan ikuti persetujuan resmi fasilitas.</p>
+            <p>Buku tamu ditangani melalui pengelola. Halaman ini menjelaskan prosedurnya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="id-evidence" aria-labelledby="id-evidence-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="id-evidence-title">Evidence Center</h2>
+          <div class="prose evidence-card">
+            <h3>Volume 1 Khusus Kejati – Webukti</h3>
+            <p>Setiap bukti ada kode EC dan QR ke webukti. Tekanan dulu, baru uang. Bukti tekanan ada tanggal, chat, dan QR.</p>
+            <p>Cakupan ilmu wakaf mencakup cara menyusun Volume 1 dan membuat Webukti.</p>
+            <p>Dokumen, entri Webukti, dan berkas QR belum tersedia pada distribusi website ini.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section continuity" id="id-continuity" aria-labelledby="id-continuity-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="id-continuity-title">Amanah Keberlanjutan</h2>
+          <p>Website ini merupakan bagian dari amanah ilmu yang diharapkan terus dirawat dan diteruskan lintas generasi. Kepada ketiga putri saya, saya menitipkan harapan agar semangat berbagi ilmu dan memberikan manfaat kepada sesama tetap terjaga.</p>
+        </div>
+      </section>
+    </div>
+    <div id="panel-en" lang="en" data-panel="en" hidden>
+      <header class="hero">
+        <div class="wrap hero-inner">
+          <span class="hero-mark" aria-hidden="true"></span>
+          <div class="hero-copy">
+            <h1>WIJOYO KUSUMO</h1>
+            <p class="hero-subtitle">Knowledge and Technology Waqf</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-tagline">From Indonesia to Humanity</p>
+          </div>
+        </div>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <ul class="wrap">
+          <li><a href="#en-intent">Waqf Intention</a></li>
+          <li><a href="#en-catalog">Technology</a></li>
+          <li><a href="#en-documentation">Guides</a></li>
+          <li><a href="#en-terms">Terms of Use</a></li>
+          <li><a href="#en-trust">Trust House</a></li>
+          <li><a href="#en-evidence">Evidence Center</a></li>
+          <li><a href="#en-continuity">Stewardship</a></li>
+        </ul>
+      </nav>
+
+      <section class="section" id="en-intent" aria-labelledby="en-intent-title">
+        <div class="wrap split">
+          <div>
+            <h2 class="section-title" id="en-intent-title">Waqf Intention and Stewardship</h2>
+            <p class="definition">A waqf is a charitable endowment. Here, knowledge is entrusted to others to learn from, use, and carry forward.</p>
+          </div>
+          <div class="prose letter" id="founder-en">
+            <p class="opening"><strong>In the name of Allah, the Most Compassionate, the Most Merciful.</strong></p>
+            <p>All praise is due to Allah, Glorified and Exalted, for every blessing and opportunity, and for the little knowledge He has entrusted to me.</p>
+            <p>With all my limitations and shortcomings, I intend to dedicate this knowledge as a waqf solely for the sake of Allah, Glorified and Exalted. May what little I have offer benefit to others and become an unending act of charity.</p>
+            <h3>For My Father, Hadi Wijoyo Kusumo</h3>
+            <p>May Allah accept this intention as an act of devotion from a son to his father. May every benefit that comes from this knowledge be a means of goodness for him.</p>
+            <h3>For My Mother, Jasmi Atin</h3>
+            <p>For my mother, who gave birth to me, raised me, cared for me, and has always prayed for me.</p>
+            <p>Nothing can repay a mother's love and prayers. May Allah, in His grace, make every benefit from this waqf an additional reward for her.</p>
+            <h3>For Myself</h3>
+            <p>May Allah forgive all my shortcomings and mistakes.</p>
+            <p>My only hope is that the knowledge entrusted to me will live on when my life comes to an end. May Allah give others the opportunity to study it, improve it, and carry it forward into something of greater benefit.</p>
+            <h3>For My Three Daughters</h3>
+            <p>As your father, I wish to leave you a little knowledge and this message. Be faithful to what is entrusted to you, remain humble as you go through life, and strive to be of benefit to others.</p>
+            <p>May Allah guide you in caring for and carrying forward this good work.</p>
+            <h3>For My Wife</h3>
+            <p>Thank you for your patience, your prayers, and your willingness to stand beside me in times of joy and sorrow.</p>
+            <p>May Allah reward her for every kindness and grant her a share of the reward from every benefit that comes through this waqf.</p>
+            <h3>For All People</h3>
+            <p>May anyone who needs this knowledge be able to learn from it and use it, regardless of nationality, language, or background.</p>
+            <p>For any goodness in it, all praise belongs to Allah. Any shortcomings or mistakes come from my own limitations.</p>
+            <p>I ask Allah to protect this intention from pride, from doing good for show, and from seeking praise.</p>
+            <p>May Allah accept this waqf, be pleased with every step, and make it a means of goodness for others.</p>
+            <p><strong>Amen, O Lord of all worlds.</strong></p>
+            <div class="signature">
+              <p>Hanif Ahdi Fiddini</p>
+              <time datetime="2026-11-25">Indonesia, 25 November 2026</time>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section catalog" id="en-catalog" aria-labelledby="en-catalog-title">
+        <div class="wrap">
+          <h2 class="section-title" id="en-catalog-title">Waqf Technology Catalog</h2>
+          <div class="catalog-grid">
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">◎</span><h3>PEMECAH BATU</h3></div>
+                <p class="tech-subtitle">Engineering Problem-Solving System</p>
+              </header>
+              <p>A method for facing engineering problems directly, finding root causes, testing repairs, and recording evidence others can review. It is intended for technicians, IT teams, learners, and system operators.</p>
+              <p class="requirements"><strong>Requirements</strong> · Python 3, a browser, and a terminal with <code>sh</code>.</p>
+              <p class="distribution available">Tools and examples available in the RUMAH package.</p>
+              <div class="actions">
+                <a class="action primary" href="RUMAH-INSTALL.zip" download>Download RUMAH Installer</a>
+                <div class="action-links">
+                  <a class="action" href="#en-pemecah-guide">Installation Guide</a>
+                  <a class="action" href="#en-pemecah-tech">Technical Documentation</a>
+                </div>
+              </div>
+            </article>
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">⇄</span><h3>PLUG &amp; PLAY 15 MINUTES</h3></div>
+                <p class="tech-subtitle">Brand-Agnostic Medical Device Integration</p>
+              </header>
+              <p>An approach to integrating patient monitor data across brands through documented interfaces. The device model, network, and data format must be verified before the integration results are used.</p>
+              <p class="requirements"><strong>Requirements</strong> · A device profile, test receiver, and authorized network.</p>
+              <p class="distribution">A public installer has yet to be verified.</p>
+              <div class="actions">
+                <button class="action" type="button" disabled>Download Installer</button>
+                <div class="action-links">
+                  <a class="action" href="#en-pnp-guide">Installation Guide</a>
+                  <a class="action" href="#en-pnp-tech">Technical Documentation</a>
+                </div>
+              </div>
+            </article>
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">⌂</span><h3>RUMAH</h3></div>
+                <p class="tech-subtitle">Local First Ecosystem</p>
+              </header>
+              <p>A local workspace for receiving requests, keeping records of results and receipts, and searching verified knowledge. Data is stored in SQLite on the user's device.</p>
+              <p class="requirements"><strong>Requirements</strong> · Python 3, a browser, a terminal with <code>sh</code>, and local port 8080.</p>
+              <p class="distribution available">RUMAH-INSTALL.zip is available.</p>
+              <div class="actions">
+                <a class="action primary" href="RUMAH-INSTALL.zip" download>Download Installer</a>
+                <div class="action-links">
+                  <a class="action" href="#en-rumah-guide">Installation Guide</a>
+                  <a class="action" href="#en-rumah-tech">Technical Documentation</a>
+                </div>
+              </div>
+            </article>
+            <article class="tech">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">▤</span><h3>OTRIS</h3></div>
+                <p class="tech-subtitle">Hospital and Clinic Management System</p>
+              </header>
+              <p>One management and recordkeeping system for hospitals and clinics. Its scope includes 12 hospital modules and 6 clinic modules.</p>
+              <p class="requirements"><strong>Requirements</strong> · To be provided with the official application package.</p>
+              <p class="distribution">Installer preparation in progress.</p>
+              <div class="actions">
+                <button class="action" type="button" disabled>Download Installer</button>
+                <div class="action-links">
+                  <a class="action" href="#en-otris-guide">Installation Guide</a>
+                  <a class="action" href="#en-otris-tech">Technical Documentation</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="en-documentation" aria-labelledby="en-documentation-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="en-documentation-title">Documentation and Guides</h2>
+          <div class="documentation">
+            <div>
+              <h3>Pemecah Batu</h3>
+              <details id="en-pemecah-guide">
+                <summary>Installation Guide</summary>
+                <div class="detail-content">
+                  <p>You need Python 3, a browser, and a terminal with <code>sh</code>. Download and extract the RUMAH package, then follow the <a href="#en-rumah-guide">RUMAH installation guide</a>. The shared package provides tools and examples for the Pemecah Batu workflow.</p>
+                  <p>Open the local knowledge base and start with a network or printer inspection example. Use an authorized environment and test data.</p>
+                </div>
+              </details>
+              <details id="en-pemecah-tech">
+                <summary>Technical Documentation</summary>
+                <div class="detail-content">
+                  <ol>
+                    <li>Record the symptoms, conditions, and expected behavior. Use your observations to propose a root cause.</li>
+                    <li>Perform the checks that are relevant. The package includes examples of checking local connectivity and reviewing logs.</li>
+                    <li>Test the repair and repeat the measurements. Compare the results with the baseline and record the evidence, time, and conclusion.</li>
+                  </ol>
+                  <p>The package provides a searchable local knowledge base, records of results and receipts, and a script that checks package integrity. Users are responsible for diagnosis and repair decisions.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>Plug &amp; Play 15 Minutes</h3>
+              <details id="en-pnp-guide">
+                <summary>Installation and Connectivity Testing Guide</summary>
+                <div class="detail-content">
+                  <p>A public installer has yet to be verified. Use these steps to prepare an evaluation with the facility's engineering and IT teams.</p>
+                  <ol>
+                    <li>Identify the model, firmware, interface, output format, and approved connection method from the manufacturer's documentation.</li>
+                    <li>Prepare a gateway or test receiver, an authorized network, and the address and port specified by the device profile. Use Wi-Fi without a data cable when the device and network support it.</li>
+                    <li>Install or configure approved components according to their documentation. Test one device with simulated data and confirm that the receiver gets the expected messages.</li>
+                  </ol>
+                </div>
+              </details>
+              <details id="en-pnp-tech">
+                <summary>Technical Documentation and Limitations</summary>
+                <div class="detail-content">
+                  <p>Interoperability relies on documented interfaces and data mappings. The implementation reviewed includes an HL7/MLLP receiver over TCP and an HTTP interface. MQTT requires a broker and separate testing for the intended configuration. Choose a transport based on the test evidence for the device profile.</p>
+                  <p>Compare the source identity, parameters, units, timestamps, and completeness with the device output. Record the test results, including what happens when the connection drops and recovers.</p>
+                  <p>15 minutes is a target for a prepared configuration. Compatibility and approval for clinical use require validation of the specific model, configuration, and environment. This catalog provides guidance for engineering evaluation.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>RUMAH</h3>
+              <details id="en-rumah-guide">
+                <summary>Installation Guide</summary>
+                <div class="detail-content">
+                  <p>You need Python 3, a terminal with <code>sh</code>, a browser, write access to your home directory, and an available local port 8080.</p>
+                  <ol>
+                    <li>Download <a href="RUMAH-INSTALL.zip" download>RUMAH-INSTALL.zip</a> and extract the archive.</li>
+                    <li>From the extracted folder, run <code>sh INSTALL.sh</code>. The script copies the files to <code>~/RUMAH</code> and starts the local service.</li>
+                    <li>Open <code>http://127.0.0.1:8080</code> in a browser on the same device.</li>
+                  </ol>
+                </div>
+              </details>
+              <details id="en-rumah-tech">
+                <summary>Technical Documentation and Usage</summary>
+                <div class="detail-content">
+                  <p>RUMAH serves its browser interface through a Python service that listens on <code>127.0.0.1</code>. Requests, results, and local knowledge are stored in <code>rumah.db</code>. The user controls the device and any backups.</p>
+                  <p>Submit a request in the interface, review receipts and results in the inbox, and search verified knowledge for future work. These local functions can run offline once the package is available and Python is installed.</p>
+                  <p>The package includes the interface, an initial knowledge base, and a package checker. My three daughters have been entrusted with caring for and carrying RUMAH forward.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>OTRIS</h3>
+              <details id="en-otris-guide">
+                <summary>Installation Guide</summary>
+                <div class="detail-content">
+                  <p>Installer preparation in progress. Application requirements and installation steps will accompany the official package. The folder-structure archive in the repository documents the module design.</p>
+                </div>
+              </details>
+              <details id="en-otris-tech">
+                <summary>Technical Documentation and Module Scope</summary>
+                <div class="detail-content">
+                  <p>OTRIS records and manages workflows from registration through reporting. The hospital workflow includes registration, examinations, laboratory and radiology support, pharmacy, inpatient and emergency care, and billing and reporting.</p>
+                  <p><strong>12 hospital modules</strong></p>
+                  <p>Registration, Outpatient Care, Inpatient Care, Emergency Care, Medical Records, Nursing, Pharmacy, Laboratory, Radiology, Billing and Cashier, Rooms and Beds, and Reports and Dashboard.</p>
+                  <p><strong>6 clinic modules</strong></p>
+                  <p>Registration, Clinic Queue, Medical Records, Pharmacy, Cashier, and Daily Reports.</p>
+                  <p>This scope describes the design of an administrative system. Installation testing and operational validation require the official application package.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="en-terms" aria-labelledby="en-terms-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="en-terms-title">Terms for Using the Waqf</h2>
+          <div class="prose">
+            <p>Recipients are expected to use the knowledge for good, including to help patients and communities.</p>
+            <ul>
+              <li>Introduce yourself, state your origin or affiliation, and describe your intended use.</li>
+              <li>Respect the source and provenance of the knowledge. Credit the original work and avoid claiming it as your own.</li>
+              <li>Refrain from selling or trading the endowed knowledge.</li>
+              <li>Follow the reception procedure and record your visit through <a href="#en-trust">Trust House</a>. For hospital use, follow the facility's formal process.</li>
+              <li>Meet the safety and regulatory requirements that apply to the intended use.</li>
+            </ul>
+            <p>The knowledge is endowed. Labor and professional services may be compensated separately.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section trust" id="en-trust" aria-labelledby="en-trust-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="en-trust-title">Trust House</h2>
+          <div class="prose">
+            <p>Trust House is the reception channel for the waqf. Record your name, origin or affiliation, and intended use in the guestbook through the Trust House steward. For hospital use, include your intended use and follow the facility's formal approval process.</p>
+            <p>The steward handles the guestbook. This page explains the procedure.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="en-evidence" aria-labelledby="en-evidence-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="en-evidence-title">Evidence Center</h2>
+          <div class="prose evidence-card">
+            <h3>Volume 1 for the High Prosecutor's Office – Webukti</h3>
+            <p>Each item of evidence has an EC code and a QR code leading to Webukti. Pressure first, then money. The evidence of pressure includes dates, chat records, and QR codes.</p>
+            <p>The scope of the waqf includes how to prepare Volume 1 and create Webukti records.</p>
+            <p>The documents, Webukti entries, and QR files are unavailable in this website distribution.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section continuity" id="en-continuity" aria-labelledby="en-continuity-title">
+        <div class="wrap split">
+          <h2 class="section-title" id="en-continuity-title">Stewardship Across Generations</h2>
+          <p>This website is part of a trust to care for this knowledge and carry it forward across generations. To my three daughters, I entrust the hope that the spirit of sharing knowledge and helping others will endure.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-identity" lang="en">
+        <h2>WIJOYO KUSUMO</h2>
+        <p>Knowledge and Technology Waqf</p>
+        <p>From Indonesia to Humanity</p>
+        <p><time datetime="2026-11-25">25 November 2026</time></p>
+      </div>
+      <div class="footer-blessing">
+        <p lang="id">Semoga ilmu ini menjadi jalan kebaikan bagi sesama.</p>
+        <p lang="en">May this knowledge become a means of goodness for others.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const panels = document.querySelectorAll("[data-panel]");
+    const languageButtons = document.querySelectorAll("[data-language]");
+    const skipLink = document.getElementById("skip-link");
+
+    function showLanguage(language) {
+      document.documentElement.lang = language;
+      document.title = language === "en"
+        ? "WIJOYO KUSUMO | Knowledge and Technology Waqf"
+        : "WIJOYO KUSUMO | Wakaf Ilmu dan Teknologi";
+      skipLink.textContent = language === "en" ? "Skip to content" : "Lewati ke isi";
+      panels.forEach(panel => { panel.hidden = panel.dataset.panel !== language; });
+      languageButtons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+    }
+
+    function showFragment() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || target.closest("[hidden]")) return;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView();
+    }
+
+    function syncLocation() {
+      const fragmentLanguage = location.hash.match(/^#(id|en)-/)?.[1];
+      const language = fragmentLanguage || new URLSearchParams(location.search).get("lang");
+      showLanguage(language === "en" ? "en" : "id");
+      showFragment();
+    }
+
+    languageButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const language = button.dataset.language;
+        if (language === document.documentElement.lang) return;
+
+        const url = new URL(location.href);
+        if (language === "en") url.searchParams.set("lang", "en");
+        else url.searchParams.delete("lang");
+
+        if (/^#(id|en)-/.test(url.hash)) {
+          url.hash = url.hash.replace(/^#(id|en)-/, "#" + language + "-");
+        }
+
+        history.pushState(null, "", url);
+        syncLocation();
+      });
+    });
+
+    document.addEventListener("click", event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    });
+
+    window.addEventListener("hashchange", syncLocation);
+    window.addEventListener("popstate", syncLocation);
+    syncLocation();
+  </script>
 </body>
 </html>
