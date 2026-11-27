@@ -324,7 +324,7 @@
               </header>
               <p>Guru dewasa dapat menyiapkan penjelasan dan contoh latihan, lalu meninjau hasilnya sebelum membagikan materi kepada siswa.</p>
               <p class="requirements"><strong>Persyaratan</strong> · macOS, Python 3, browser, internet, dan kunci Gemini API milik operator dewasa.</p>
-              <p class="distribution">Installer lokal untuk guru dewasa. Koneksi Gemini lulus uji nyata.</p>
+              <p class="distribution">Installer lokal untuk guru dewasa. Model Gemini 3.1 Flash-Lite.</p>
               <div class="actions">
                 <div class="action-links">
                   <a class="action" href="#id-ai-pendidikan-guide">Panduan Instalasi</a>
@@ -457,7 +457,7 @@
                 <summary>Dokumentasi Teknis</summary>
                 <div class="detail-content">
                   <p>Browser memakai backend lokal. Backend membaca kunci dari <code>GEMINI_API_KEY</code> saat dijalankan dan mengirimkannya melalui header HTTPS ke Gemini. Nilai kunci hanya berada di memori backend.</p>
-                  <p>Kuota server adalah 10 percobaan per hari WIB dan 3 per menit, dengan satu permintaan aktif per proses. Sesi dewasa dapat diakhiri kapan saja dan kedaluwarsa setelah satu jam. Gunakan contoh umum tanpa data pribadi siswa.</p>
+                  <p>Kuota server adalah 20 pertanyaan per hari WIB dan 3 per menit, dengan satu permintaan aktif per proses. Sesi dewasa dapat diakhiri kapan saja dan kedaluwarsa setelah satu jam. Gunakan contoh umum tanpa data pribadi siswa.</p>
                 </div>
               </details>
             </div>
@@ -673,7 +673,7 @@
               </header>
               <p>Adult educators can draft explanations and practice exercises and review the results before sharing the materials with students.</p>
               <p class="requirements"><strong>Requirements</strong> · macOS, Python 3, a browser, internet access, and a Gemini API key held by the adult operator.</p>
-              <p class="distribution">Local installer for adult educators. The Gemini connection passed a real request test.</p>
+              <p class="distribution">Local installer for adult educators. Model Gemini 3.1 Flash-Lite.</p>
               <div class="actions">
                 <div class="action-links">
                   <a class="action" href="#en-ai-pendidikan-guide">Installation Guide</a>
@@ -806,7 +806,7 @@
                 <summary>Technical Documentation</summary>
                 <div class="detail-content">
                   <p>The browser uses a local backend. The backend reads the key from <code>GEMINI_API_KEY</code> at startup and sends it to Gemini in an HTTPS header. The key value stays in backend memory.</p>
-                  <p>The server allows 10 attempts per day (WIB) and three per minute, with one active request per process. The adult session can be ended at any time and expires after one hour. Use general examples without students’ personal data.</p>
+                  <p>The server allows 20 questions per day (WIB) and three per minute, with one active request per process. The adult session can be ended at any time and expires after one hour. Use general examples without students’ personal data.</p>
                 </div>
               </details>
             </div>
