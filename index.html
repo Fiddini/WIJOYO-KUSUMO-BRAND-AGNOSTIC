@@ -113,6 +113,22 @@
     .documentation h3 { margin-block-end: .8rem; }
 
     .trust { background: var(--tint); }
+    .trust-workflow { width: min(100%, 960px); margin: clamp(1.75rem, 4vw, 3rem) auto 0; }
+    .trust-workflow picture, .trust-workflow picture img { display: block; width: 100%; height: auto; }
+    .trust-workflow-preview { display: block; cursor: zoom-in; }
+    .trust-workflow-preview span { display: block; margin-block-end: .4rem; text-align: end; font-size: .9rem; }
+    .trust-workflow-actions { margin-block-start: 1rem; text-align: center; }
+    .trust-workflow-actions p { margin-block-start: .45rem; }
+    .trust-workflow-dialog {
+      width: min(calc(100% - 2rem), 960px); max-width: none; max-height: calc(100dvh - 2rem);
+      padding: clamp(.75rem, 2.5vw, 1.4rem); border: 1px solid var(--gold); background: var(--paper); color: var(--ink);
+    }
+    .trust-workflow-dialog::backdrop { background: #123D32cc; }
+    .trust-workflow-dialog-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-block-end: .8rem; }
+    .trust-workflow-dialog-header h3 { font-size: clamp(1.1rem, 3vw, 1.6rem); }
+    .trust-workflow-scroll { max-height: calc(100dvh - 9rem); overflow: auto; overscroll-behavior: contain; }
+    .trust-workflow-scroll img { display: block; width: 150%; max-width: none; height: auto; }
+
     .evidence-card { padding: clamp(1.3rem, 3vw, 2rem); border-inline-start: 3px solid var(--gold); background: var(--paper); }
     .continuity { background: var(--green); color: var(--ivory); }
     .continuity h2 { color: var(--ivory); }
@@ -438,6 +454,31 @@
             <p>Buku tamu ditangani melalui pengelola. Halaman ini menjelaskan prosedurnya.</p>
           </div>
         </div>
+        <div class="wrap">
+          <figure class="trust-workflow">
+            <a class="trust-workflow-preview" href="assets/trust-house/workflow/WIJOYO_TRUST_HOUSE_Workflow_ID_desktop.png" aria-label="Perbesar gambar: Alur Kerja WIJOYO TRUST HOUSE">
+              <span aria-hidden="true">Perbesar gambar</span>
+              <picture>
+                <source media="(max-width: 56rem)" srcset="assets/trust-house/workflow/WIJOYO_TRUST_HOUSE_Workflow_ID_mobile.png" width="1440" height="7478">
+                <img src="assets/trust-house/workflow/WIJOYO_TRUST_HOUSE_Workflow_ID_desktop.png" width="2400" height="2684" loading="lazy" decoding="async" alt="Alur penerimaan wakaf, mekanisme kerja Founder, ALDO, ARGA dan SUFI, serta batas antara materi privat dan materi yang diwakafkan.">
+              </picture>
+            </a>
+            <div class="trust-workflow-actions">
+              <a class="action primary" href="RUMAH-INSTALL.zip" download>Unduh Installer RUMAH</a>
+              <p class="distribution">CANDIDATE / NOT VERIFIED — URT-01: 0/7 PASS</p>
+              <p>Paket RUMAH yang tersedia menggunakan skrip <code>INSTALL.sh</code>.</p>
+            </div>
+            <dialog class="trust-workflow-dialog" aria-labelledby="id-trust-workflow-dialog-title">
+              <div class="trust-workflow-dialog-header">
+                <h3 id="id-trust-workflow-dialog-title">Alur Kerja WIJOYO TRUST HOUSE</h3>
+                <form method="dialog"><button type="submit" class="action" autofocus>Tutup</button></form>
+              </div>
+              <div class="trust-workflow-scroll" role="region" tabindex="0" aria-label="Gulir untuk melihat seluruh gambar yang diperbesar">
+                <img alt="Alur penerimaan wakaf, mekanisme kerja Founder, ALDO, ARGA dan SUFI, serta batas antara materi privat dan materi yang diwakafkan.">
+              </div>
+            </dialog>
+          </figure>
+        </div>
       </section>
 
       <section class="section" id="id-evidence" aria-labelledby="id-evidence-title">
@@ -726,6 +767,31 @@
             <p>The steward handles the guestbook. This page explains the procedure.</p>
           </div>
         </div>
+        <div class="wrap">
+          <figure class="trust-workflow">
+            <a class="trust-workflow-preview" href="assets/trust-house/workflow/WIJOYO_TRUST_HOUSE_Workflow_EN_desktop.png" aria-label="Enlarge image: WIJOYO TRUST HOUSE Workflow">
+              <span aria-hidden="true">Enlarge image</span>
+              <picture>
+                <source media="(max-width: 56rem)" srcset="assets/trust-house/workflow/WIJOYO_TRUST_HOUSE_Workflow_EN_mobile.png" width="1440" height="7486">
+                <img src="assets/trust-house/workflow/WIJOYO_TRUST_HOUSE_Workflow_EN_desktop.png" width="2400" height="2644" loading="lazy" decoding="async" alt="The waqf guest journey, the workflow for the Founder, ALDO, ARGA and SUFI, and the boundary between private and endowed material.">
+              </picture>
+            </a>
+            <div class="trust-workflow-actions">
+              <a class="action primary" href="RUMAH-INSTALL.zip" download>Download RUMAH Installer</a>
+              <p class="distribution">CANDIDATE / NOT VERIFIED — URT-01: 0/7 PASS</p>
+              <p>The available RUMAH package uses the <code>INSTALL.sh</code> script.</p>
+            </div>
+            <dialog class="trust-workflow-dialog" aria-labelledby="en-trust-workflow-dialog-title">
+              <div class="trust-workflow-dialog-header">
+                <h3 id="en-trust-workflow-dialog-title">WIJOYO TRUST HOUSE Workflow</h3>
+                <form method="dialog"><button type="submit" class="action" autofocus>Close</button></form>
+              </div>
+              <div class="trust-workflow-scroll" role="region" tabindex="0" aria-label="Scroll to explore the enlarged image">
+                <img alt="The waqf guest journey, the workflow for the Founder, ALDO, ARGA and SUFI, and the boundary between private and endowed material.">
+              </div>
+            </dialog>
+          </figure>
+        </div>
       </section>
 
       <section class="section" id="en-evidence" aria-labelledby="en-evidence-title">
@@ -835,6 +901,33 @@
     window.addEventListener("hashchange", syncLocation);
     window.addEventListener("popstate", syncLocation);
     syncLocation();
+  </script>
+  <script>
+    document.querySelectorAll('.trust-workflow-preview').forEach(link => {
+      const figure = link.closest('.trust-workflow');
+      const image = link.querySelector('img');
+      const dialog = figure.querySelector('dialog');
+      const enlarged = dialog.querySelector('img');
+
+      function syncImage() {
+        link.href = image.currentSrc || image.src;
+        if (dialog.open && enlarged.src !== link.href) enlarged.src = link.href;
+      }
+
+      image.addEventListener('load', syncImage);
+      syncImage();
+      link.addEventListener('click', event => {
+        syncImage();
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        enlarged.src = link.href;
+        dialog.showModal();
+      });
+      dialog.addEventListener('close', () => {
+        dialog.querySelector('.trust-workflow-scroll').scrollTo(0, 0);
+        link.focus({preventScroll: true});
+      });
+    });
   </script>
 </body>
 </html>
