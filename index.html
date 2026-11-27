@@ -317,6 +317,22 @@
                 </div>
               </div>
             </article>
+            <article class="tech" id="id-ai-pendidikan">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">✦</span><h3>AI PENDIDIKAN</h3></div>
+                <p class="tech-subtitle">WAKAF AI — Asisten Guru Dewasa (18+)</p>
+              </header>
+              <p>Guru dewasa dapat menyiapkan penjelasan dan contoh latihan, lalu meninjau hasilnya sebelum membagikan materi kepada siswa.</p>
+              <p class="requirements"><strong>Persyaratan</strong> · macOS, Python 3, browser, internet, dan kunci Gemini API milik operator dewasa.</p>
+              <p class="distribution">Installer lokal untuk guru dewasa. Koneksi Gemini lulus uji nyata.</p>
+              <div class="actions">
+                <div class="action-links">
+                  <a class="action" href="#id-ai-pendidikan-guide">Panduan Instalasi</a>
+                  <a class="action" href="#id-ai-pendidikan-tech">Dokumentasi Teknis</a>
+                </div>
+                <a class="action primary" href="assets/installers/ai-pendidikan.zip" download>Unduh Installer</a>
+              </div>
+            </article>
           </div>
           <section class="tech" id="id-tanya-widget" aria-labelledby="id-tanya-widget-title" style="margin-block-start:1.2rem">
             <h3 id="id-tanya-widget-title">Tanya Wijoyo — Universal Knowledge Widget</h3>
@@ -422,6 +438,26 @@
                   <p><strong>6 modul Klinik</strong></p>
                   <p>Pendaftaran, Antrean Poli, Rekam Medis, Farmasi, Kasir, dan Laporan Harian.</p>
                   <p>Cakupan ini menjelaskan rancangan sistem administrasi. Uji instalasi dan validasi operasional membutuhkan paket aplikasi resmi.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>AI Pendidikan</h3>
+              <details id="id-ai-pendidikan-guide">
+                <summary>Panduan Instalasi</summary>
+                <div class="detail-content">
+                  <ol>
+                    <li>Unduh paket AI Pendidikan dan ekstrak di Mac.</li>
+                    <li>Buka <code>INSTAL_WAKAF_AI.command</code> melalui Terminal. Pilih <strong>1</strong> untuk memasang atau <strong>2</strong> untuk membuka versi terpasang.</li>
+                    <li>Ketik <code>DEWASA</code> lalu isi kunci pada prompt Terminal tersembunyi. Tinjau hasil dan akhiri sesi sebelum perangkat dipakai siswa.</li>
+                  </ol>
+                </div>
+              </details>
+              <details id="id-ai-pendidikan-tech">
+                <summary>Dokumentasi Teknis</summary>
+                <div class="detail-content">
+                  <p>Browser memakai backend lokal. Backend membaca kunci dari <code>GEMINI_API_KEY</code> saat dijalankan dan mengirimkannya melalui header HTTPS ke Gemini. Nilai kunci hanya berada di memori backend.</p>
+                  <p>Kuota server adalah 10 percobaan per hari WIB dan 3 per menit, dengan satu permintaan aktif per proses. Sesi dewasa dapat diakhiri kapan saja dan kedaluwarsa setelah satu jam. Gunakan contoh umum tanpa data pribadi siswa.</p>
                 </div>
               </details>
             </div>
@@ -630,6 +666,22 @@
                 </div>
               </div>
             </article>
+            <article class="tech" id="en-ai-pendidikan">
+              <header>
+                <div class="tech-title"><span class="tech-icon" aria-hidden="true">✦</span><h3>AI PENDIDIKAN</h3></div>
+                <p class="tech-subtitle">WAKAF AI — Assistant for Adult Educators (18+)</p>
+              </header>
+              <p>Adult educators can draft explanations and practice exercises and review the results before sharing the materials with students.</p>
+              <p class="requirements"><strong>Requirements</strong> · macOS, Python 3, a browser, internet access, and a Gemini API key held by the adult operator.</p>
+              <p class="distribution">Local installer for adult educators. The Gemini connection passed a real request test.</p>
+              <div class="actions">
+                <div class="action-links">
+                  <a class="action" href="#en-ai-pendidikan-guide">Installation Guide</a>
+                  <a class="action" href="#en-ai-pendidikan-tech">Technical Documentation</a>
+                </div>
+                <a class="action primary" href="assets/installers/ai-pendidikan.zip" download>Download Installer</a>
+              </div>
+            </article>
           </div>
           <section class="tech" id="en-tanya-widget" aria-labelledby="en-tanya-widget-title" style="margin-block-start:1.2rem">
             <h3 id="en-tanya-widget-title">Tanya Wijoyo — Universal Knowledge Widget</h3>
@@ -735,6 +787,26 @@
                   <p><strong>6 clinic modules</strong></p>
                   <p>Registration, Clinic Queue, Medical Records, Pharmacy, Cashier, and Daily Reports.</p>
                   <p>This scope describes the design of an administrative system. Installation testing and operational validation require the official application package.</p>
+                </div>
+              </details>
+            </div>
+            <div>
+              <h3>AI Pendidikan</h3>
+              <details id="en-ai-pendidikan-guide">
+                <summary>Installation Guide</summary>
+                <div class="detail-content">
+                  <ol>
+                    <li>Download and extract the AI Pendidikan package on a Mac.</li>
+                    <li>Open <code>INSTAL_WAKAF_AI.command</code> in Terminal. Select <strong>1</strong> to install or <strong>2</strong> to open the installed app.</li>
+                    <li>Type <code>DEWASA</code> and enter the key at the hidden Terminal prompt. Review the material and end the session before students use the device.</li>
+                  </ol>
+                </div>
+              </details>
+              <details id="en-ai-pendidikan-tech">
+                <summary>Technical Documentation</summary>
+                <div class="detail-content">
+                  <p>The browser uses a local backend. The backend reads the key from <code>GEMINI_API_KEY</code> at startup and sends it to Gemini in an HTTPS header. The key value stays in backend memory.</p>
+                  <p>The server allows 10 attempts per day (WIB) and three per minute, with one active request per process. The adult session can be ended at any time and expires after one hour. Use general examples without students’ personal data.</p>
                 </div>
               </details>
             </div>
