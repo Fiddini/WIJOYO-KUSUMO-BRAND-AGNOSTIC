@@ -174,6 +174,10 @@ export default function App() {
               <a href="#pemecah-batu" className="rounded-3xl border border-[var(--line)] p-6"><h2 className="text-xl font-bold">PEMECAH BATU</h2><p className="mt-2">Periksa hasil penelitian dan integritas artefak secara mandiri.</p></a>
             </div>}
             <p className="mt-3 text-sm text-[var(--muted)]">Akses demonstrasi gratis. Integrasi AI lokal dan layanan eksternal masih dalam pengembangan.</p>
+            <div className="mt-5">
+              <a href="../RUMAH-INSTALL.zip" download className="inline-block rounded-2xl border border-[var(--primary)] px-5 py-3 font-bold text-[var(--primary)]">DOWNLOAD GRATIS</a>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">Installer Rumah untuk komputer Anda. Uji instalasi lokal mencakup kirim dan koreksi prompt, tanda terima di Kotak Masuk, dan pencarian Knowledge bawaan. Integrasi AI belum terverifikasi.</p>
+            </div>
             <article className="mt-10 flex flex-col gap-2 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div className="min-w-0">
                 <p className="text-xs font-bold tracking-[0.18em] text-[var(--primary)] uppercase">Website resmi program</p>
