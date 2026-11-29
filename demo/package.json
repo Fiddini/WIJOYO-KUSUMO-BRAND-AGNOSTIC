@@ -1,0 +1,19 @@
+{
+  "name": "wijoyo-public-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.tsx --bundle --minify --format=esm --target=es2022 --outfile=assets/app.js && tailwindcss -i index.css -o assets/app.css --minify"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "lucide-react": "0.577.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.3"
+  }
+}
