@@ -182,8 +182,14 @@
     .hero-demo-entry a { display: inline-block; max-width: 100%; padding: .8rem 1rem; border: 1px solid #F1DFB4; border-radius: .35rem; background: #F1DFB4; color: #242018; font-size: .875rem; font-weight: 700; text-decoration: none; }
     .hero-demo-entry a:hover { background: #fff4da; color: #242018; }
     .hero-demo-entry a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-    @media print { .hero-demo-entry { display: none; } }
+    .hero-google-login { margin-block-start: .85rem; }
+    .hero-google-login-label { margin-block-end: .35rem; color: #E1D5BA; font-size: .875rem; font-weight: 650; }
+    .hero-google-login .action { cursor: pointer; }
+    .hero-google-login [role="status"] { font-size: .875rem; }
+    .hero-google-login [role="status"]:not(:empty) { margin-block-start: .35rem; }
+    @media print { .hero-demo-entry, .hero-google-login { display: none; } }
   </style>
+  <script src="https://accounts.google.com/gsi/client?hl=id" async></script>
 </head>
 <body id="top">
   <a class="skip" id="skip-link" href="#content">Lewati ke isi</a>
@@ -207,6 +213,16 @@
             <div class="hero-rule" aria-hidden="true"></div>
             <p class="hero-tagline">Dari Indonesia untuk Kemanusiaan</p>
             <p class="hero-demo-entry"><a href="./demo/#demo-options">MULAI DEMONSTRASI &amp; PEMBUKTIAN</a></p>
+            <div class="hero-google-login" role="group" aria-label="Login dengan Google WIJOYO AGNOSTIC">
+              <p class="hero-google-login-label">WIJOYO AGNOSTIC</p>
+              <div id="g_id_onload"
+                data-client_id="428393149733-tgm51r02i6u75o7klt92cnj0mp32753j.apps.googleusercontent.com"
+                data-callback="handleWijoyoGoogleSignIn" data-auto_prompt="false"></div>
+              <div id="wijoyo-google-signin" class="g_id_signin" tabindex="-1"
+                data-type="standard" data-text="signin_with" data-locale="id" data-width="224"></div>
+              <button id="wijoyo-google-signout" class="action" type="button" hidden>Keluar</button>
+              <p id="wijoyo-google-login-status" role="status"></p>
+            </div>
           </div>
         </div>
       </header>
@@ -1009,6 +1025,30 @@
         link.focus({preventScroll: true});
       });
     });
+  </script>
+  <script>
+    (() => {
+      const signIn = document.getElementById("wijoyo-google-signin");
+      const signOut = document.getElementById("wijoyo-google-signout");
+      const status = document.getElementById("wijoyo-google-login-status");
+
+      window.handleWijoyoGoogleSignIn = response => {
+        if (!response?.credential) return;
+
+        status.textContent = "Login Google berhasil untuk halaman ini.";
+        signIn.hidden = true;
+        signOut.hidden = false;
+        signOut.focus();
+      };
+
+      signOut.addEventListener("click", () => {
+        status.textContent = "Anda telah keluar dari WIJOYO AGNOSTIC.";
+        signOut.hidden = true;
+        signIn.hidden = false;
+        signIn.focus();
+        window.google?.accounts?.id?.disableAutoSelect();
+      });
+    })();
   </script>
 </body>
 </html>
