@@ -226,10 +226,11 @@
             <div class="hero-google-login" role="group" aria-label="Login dengan Google WIJOYO AGNOSTIC">
               <p class="hero-google-login-label">WIJOYO AGNOSTIC</p>
               <div id="g_id_onload"
-                data-client_id="428393149733-tgm51r02i6u75o7klt92cnj0mp32753j.apps.googleusercontent.com"
-                data-callback="handleWijoyoGoogleSignIn" data-auto_prompt="false"></div>
+                data-client_id="428393149733-kvkhgg0ifb7lkpgs2kda2h12ht6ltki9.apps.googleusercontent.com"
+                data-callback="handleWijoyoGoogleSignIn" data-ux_mode="popup" data-auto_prompt="false"></div>
               <div id="wijoyo-google-signin" class="g_id_signin" tabindex="-1"
-                data-type="standard" data-text="signin_with" data-locale="id" data-width="224"></div>
+                data-type="standard" data-text="signin_with" data-locale="id" data-width="224"
+                data-click_listener="handleWijoyoGoogleClick"></div>
               <button id="wijoyo-google-signout" class="action" type="button" hidden>Keluar</button>
               <p id="wijoyo-google-login-status" role="status"></p>
             </div>
@@ -983,26 +984,82 @@
   </script>
   <script>
     (() => {
+      const clientId = document.getElementById("g_id_onload").dataset.client_id;
       const signIn = document.getElementById("wijoyo-google-signin");
       const signOut = document.getElementById("wijoyo-google-signout");
       const status = document.getElementById("wijoyo-google-login-status");
+      const sessionKey = "wijoyo-google-session-expires-at";
+      let expirationTimer;
+
+      function updateSession(expiresAt) {
+        const remaining = expiresAt - Date.now();
+        const signedIn = Number.isSafeInteger(expiresAt) && remaining > 0;
+        signIn.hidden = signedIn;
+        signOut.hidden = !signedIn;
+        status.textContent = signedIn ? "Login Google aktif di browser ini." : "";
+
+        clearTimeout(expirationTimer);
+        if (signedIn) {
+          expirationTimer = setTimeout(restoreSession, Math.min(remaining, 2 ** 31 - 1));
+        }
+        return signedIn;
+      }
+
+      function restoreSession() {
+        let expiresAt = 0;
+        try {
+          expiresAt = Number(localStorage.getItem(sessionKey));
+        } catch {
+          // Browser settings can make localStorage unavailable.
+        }
+        updateSession(expiresAt);
+      }
+
+      window.handleWijoyoGoogleClick = () => {
+        status.textContent = "Jika jendela login Google tidak muncul, izinkan pop-up untuk situs ini di pengaturan browser, lalu coba lagi.";
+      };
 
       window.handleWijoyoGoogleSignIn = response => {
-        if (!response?.credential) return;
+        let expiresAt = 0;
+        try {
+          const payload = response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+          const claims = JSON.parse(atob(payload));
+          if (claims.aud === clientId && Number.isSafeInteger(claims.exp)) {
+            expiresAt = claims.exp * 1000;
+          }
+        } catch {
+          // An unreadable credential leaves the visitor signed out.
+        }
 
-        status.textContent = "Login Google berhasil untuk halaman ini.";
-        signIn.hidden = true;
-        signOut.hidden = false;
-        signOut.focus();
+        if (!updateSession(expiresAt)) {
+          status.textContent = "Respons login Google tidak dapat digunakan. Silakan coba lagi.";
+          return;
+        }
+
+        try {
+          localStorage.setItem(sessionKey, String(expiresAt));
+        } catch {
+          status.textContent = "Login Google berhasil untuk halaman ini. Browser tidak dapat menyimpan status login.";
+        }
+        signOut.focus({preventScroll: true});
       };
 
       signOut.addEventListener("click", () => {
+        updateSession(0);
         status.textContent = "Anda telah keluar dari WIJOYO AGNOSTIC.";
-        signOut.hidden = true;
-        signIn.hidden = false;
-        signIn.focus();
+        try {
+          localStorage.removeItem(sessionKey);
+        } catch {
+          status.textContent = "Anda telah keluar dari halaman ini. Browser tidak dapat menghapus status login yang tersimpan.";
+        }
+        signIn.focus({preventScroll: true});
         window.google?.accounts?.id?.disableAutoSelect();
       });
+
+      window.addEventListener("storage", event => {
+        if (event.key === sessionKey || event.key === null) restoreSession();
+      });
+      restoreSession();
     })();
   </script>
 </body>
