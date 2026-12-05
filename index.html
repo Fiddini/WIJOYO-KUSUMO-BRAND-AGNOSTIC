@@ -49,16 +49,45 @@
     .languages [aria-pressed="true"] { background: var(--green); color: var(--ivory); }
     .languages button:focus-visible { outline-color: var(--green); }
 
-    .hero { background: var(--green); color: var(--ivory); overflow: hidden; }
-    .hero-inner { position: relative; min-height: 26rem; padding-block: clamp(4.5rem, 9vw, 8rem); display: flex; align-items: center; }
+    .hero {
+      --home-image: url("assets/home-background.webp");
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #071d1c;
+      color: var(--ivory);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      background: var(--home-image) center / cover no-repeat;
+      pointer-events: none;
+    }
+    .hero::before { z-index: -2; inset: -2rem; filter: blur(clamp(.6rem, 1.4vw, 1.4rem)) brightness(.72); }
+    .hero::after {
+      z-index: -1;
+      inset: 50% 0 auto;
+      aspect-ratio: 7 / 3;
+      transform: translateY(-50%);
+      mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    }
+    .hero-inner {
+      height: calc(100vh - 4.75rem - 1px);
+      height: calc(100svh - 4.75rem - 1px);
+      min-height: min-content;
+      padding-block: clamp(1rem, 2.5vw, 2.5rem);
+      display: grid;
+      grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
+      gap: clamp(.75rem, 2vw, 1.5rem);
+    }
     .hero-copy { position: relative; z-index: 1; }
-    .hero h1 { color: var(--ivory); font-size: clamp(2.9rem, 7.8vw, 7.1rem); letter-spacing: -.038em; line-height: .97; }
-    .hero-subtitle { color: var(--ivory); font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 2.25rem); margin-block: 1.35rem .35rem; }
+    .hero h1 { color: var(--ivory); font-size: clamp(1.75rem, 3.6vw, 3.5rem); letter-spacing: -.038em; line-height: .97; }
+    .hero-subtitle { color: var(--ivory); font-family: var(--serif); font-size: clamp(1.05rem, 2vw, 1.45rem); margin-block: .5rem .2rem; }
     .hero-tagline { color: #E1D5BA; font-size: clamp(1rem, 1.8vw, 1.14rem); }
-    .hero-mark { position: absolute; width: min(47vw, 34rem); aspect-ratio: 1; inset: 50% -5.5rem auto auto; transform: translateY(-50%) rotate(45deg); border: 1px solid #b49a6866; border-radius: 50% 50% 0 50%; }
-    .hero-mark::before, .hero-mark::after { content: ""; position: absolute; inset: 9%; border: inherit; border-radius: inherit; }
-    .hero-mark::after { inset: 19%; }
-    .hero-rule { width: 4rem; height: 2px; background: var(--gold); margin-block: 1.8rem 1.35rem; }
+    .hero-rule { width: 4rem; height: 2px; background: var(--gold); margin-block: .75rem .55rem; }
+    .hero-message { place-self: center; text-align: center; text-shadow: 0 2px 12px #051716, 0 1px 3px #051716; }
+    .hero-message h2 { color: inherit; font-size: clamp(2.5rem, 6.4vw, 5.75rem); text-wrap: balance; }
+    .hero-message p { max-width: 48ch; margin: .8rem auto 0; font: clamp(1rem, 2vw, 1.45rem)/1.5 var(--serif); text-wrap: pretty; }
 
     .contents { background: var(--ivory); border-block-end: 1px solid var(--line); }
     .contents ul { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; list-style: none; padding: .55rem 0; margin-block: 0; }
@@ -150,22 +179,22 @@
 
     @media (max-width: 56rem) {
       .split { grid-template-columns: 1fr; }
-      .hero-mark { inset-inline-end: -4rem; }
     }
 
     @media (max-width: 41rem) {
       .wrap { width: calc(100% - 2rem); }
-      .hero-inner { min-height: 22rem; }
-      .hero-mark { width: 18rem; inset-inline-end: -9rem; opacity: .75; }
       .contents ul { gap: .15rem 1rem; }
       .contents a { font-size: .86rem; }
       .catalog-grid, .footer-inner { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 23rem) {
-      .hero h1 { font-size: 2.6rem; }
       .masthead-inner { gap: .4rem; }
       .languages button { padding-inline: .48rem; }
+    }
+
+    @media (max-height: 46rem) {
+      .hero-inner { grid-template-rows: auto 1fr; }
     }
 
     @media print {
@@ -173,14 +202,16 @@
       .hero, .continuity { background: white; color: black; }
       .hero h1, .hero-subtitle, .hero-tagline, .continuity h2 { color: black; }
       .hero-inner, .section { min-height: 0; padding-block: 1.5rem; }
-      .hero-mark { display: none; }
+      .hero::before, .hero::after { display: none; }
+      .hero-inner { display: block; height: auto; }
+      .hero-message { margin-block-start: 1.25rem; text-shadow: none; }
       .tech { break-inside: avoid; }
     }
   </style>
 <link rel="stylesheet" href="assets/tanya-wijoyo-universal/tanya-wijoyo-widget.css" data-tanya-wijoyo-style>
 <script src="assets/tanya-wijoyo-universal/tanya-wijoyo-widget.js" defer></script>
   <style>
-    .hero-demo-entry { margin-top: 1.45rem; }
+    .hero-demo-entry { margin-top: .75rem; }
     .hero-demo-entry a { display: inline-block; max-width: 100%; padding: .8rem 1rem; border: 1px solid #F1DFB4; border-radius: .35rem; background: #F1DFB4; color: #242018; font-size: .875rem; font-weight: 700; text-decoration: none; }
     .hero-demo-entry a:hover { background: #fff4da; color: #242018; }
     .hero-demo-entry a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -216,7 +247,6 @@
     <div id="panel-id" lang="id" data-panel="id">
       <header class="hero">
         <div class="wrap hero-inner">
-          <span class="hero-mark" aria-hidden="true"></span>
           <div class="hero-copy">
             <h1>WIJOYO KUSUMO</h1>
             <p class="hero-subtitle">Wakaf Ilmu dan Teknologi</p>
@@ -234,6 +264,11 @@
               <button id="wijoyo-google-signout" class="action" type="button" hidden>Keluar</button>
               <p id="wijoyo-google-login-status" role="status"></p>
             </div>
+          </div>
+          <div class="hero-message" lang="id">
+            <h2>WIJOYO - TRUST HOUSE</h2>
+            <p>Amanah melepas ilmu agar ilmu tidak tertahan, membebaskan ilmu, agar ilmu tidak mati dengan pemiliknya.</p>
+            <p>Amanah ini diteruskan untuk manusia.</p>
           </div>
         </div>
       </header>
@@ -546,13 +581,17 @@
     <div id="panel-en" lang="en" data-panel="en" hidden>
       <header class="hero">
         <div class="wrap hero-inner">
-          <span class="hero-mark" aria-hidden="true"></span>
           <div class="hero-copy">
             <h1>WIJOYO KUSUMO</h1>
             <p class="hero-subtitle">Knowledge and Technology Waqf</p>
             <div class="hero-rule" aria-hidden="true"></div>
             <p class="hero-tagline">From Indonesia to Humanity</p>
             <p class="hero-demo-entry"><a href="./demo/#demo-options">MULAI DEMONSTRASI &amp; PEMBUKTIAN</a></p>
+          </div>
+          <div class="hero-message" lang="id">
+            <h2>WIJOYO - TRUST HOUSE</h2>
+            <p>Amanah melepas ilmu agar ilmu tidak tertahan, membebaskan ilmu, agar ilmu tidak mati dengan pemiliknya.</p>
+            <p>Amanah ini diteruskan untuk manusia.</p>
           </div>
         </div>
       </header>
