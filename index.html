@@ -74,12 +74,6 @@
     .prose { max-width: 68ch; }
     .prose > * + * { margin-block-start: 1em; }
     .letter { font-family: var(--serif); font-size: clamp(1.13rem, 1.65vw, 1.27rem); line-height: 1.62; }
-    .letter .opening { color: var(--green); font-size: 1.17em; }
-    .letter h3 { margin-block-start: 1.45em; font-size: 1.2em; font-weight: 700; }
-    .letter h3 + p { margin-block-start: .45em; }
-    .letter .signature { color: var(--green); border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; font-size: .96em; display: flex; flex-direction: column; }
-    .signature time { color: var(--muted); font-family: var(--sans); font-size: .83em; }
-    .definition { color: var(--muted); max-width: 31ch; margin-block-start: 1.25rem; }
 
     .catalog { background: var(--tint); }
     .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-block-start: 2.25rem; }
@@ -145,6 +139,14 @@
     .footer-custodians h2 span { display: block; }
     .footer-custodians p { margin-block-start: .5rem; }
     .footer-custodians a { overflow-wrap: anywhere; }
+    .footer-dedication {
+      margin-block-start: 1.75rem;
+      padding-block-start: 1.15rem;
+      border-block-start: 1px solid var(--line);
+      color: var(--muted);
+      font: .95rem/1.6 var(--serif);
+    }
+    .footer-dedication p { max-width: 72ch; }
 
     @media (max-width: 56rem) {
       .split { grid-template-columns: 1fr; }
@@ -248,36 +250,8 @@
 
       <section class="section" id="id-intent" aria-labelledby="id-intent-title">
         <div class="wrap split">
-          <h2 class="section-title" id="id-intent-title">Niat dan Amanah Wakaf</h2>
-          <div class="prose letter" id="founder-id">
-            <p class="opening"><strong>Bismillahirrahmanirrahim.</strong></p>
-            <p>Segala puji bagi Allah SWT atas segala nikmat, kesempatan, dan sedikit ilmu yang telah dititipkan kepada saya.</p>
-            <p>Dengan segala keterbatasan dan kekurangan, saya berniat mewakafkan ilmu ini semata-mata karena Allah SWT. Semoga apa yang sedikit ini dapat memberikan manfaat bagi sesama dan menjadi amal jariyah yang tidak terputus.</p>
-            <h3>Untuk Ayah, Hadi Wijoyo Kusumo</h3>
-            <p>Semoga Allah menerima niat wakaf ini sebagai salah satu bentuk bakti seorang anak kepada ayahnya. Semoga setiap manfaat yang lahir dari ilmu ini menjadi jalan kebaikan bagi beliau.</p>
-            <h3>Untuk Ibu, Jasmi Atin</h3>
-            <p>Teruntuk ibu yang telah melahirkan, membesarkan, merawat, dan senantiasa mendoakan saya.</p>
-            <p>Tidak ada yang mampu membalas kasih sayang dan doa seorang ibu. Semoga Allah berkenan menjadikan setiap manfaat dari wakaf ini sebagai tambahan pahala bagi beliau.</p>
-            <h3>Untuk Diri Saya</h3>
-            <p>Semoga Allah mengampuni segala kekurangan dan kesalahan saya.</p>
-            <p>Saya hanya berharap ilmu yang dititipkan kepada saya tidak berhenti ketika usia saya berakhir. Semoga Allah memberikan kesempatan kepada orang lain untuk mempelajari, memperbaiki, dan meneruskannya menjadi sesuatu yang lebih bermanfaat.</p>
-            <h3>Untuk Ketiga Putri Saya</h3>
-            <p>Ayah hanya ingin menitipkan sedikit ilmu dan sebuah pesan: jagalah amanah, rendah hatilah dalam menjalani kehidupan, dan berusahalah memberikan manfaat kepada sesama.</p>
-            <p>Semoga Allah membimbing kalian dalam merawat dan meneruskan kebaikan ini.</p>
-            <h3>Untuk Istri Saya</h3>
-            <p>Terima kasih atas kesabaran, doa, dan kesediaannya mendampingi saya dalam suka maupun duka.</p>
-            <p>Semoga Allah membalas setiap kebaikannya dan memberikan bagian pahala dari setiap manfaat yang lahir melalui wakaf ini.</p>
-            <h3>Untuk Sesama Manusia</h3>
-            <p>Semoga ilmu ini dapat dipelajari dan dimanfaatkan oleh siapa saja yang membutuhkannya, tanpa membedakan bangsa, bahasa, maupun latar belakang.</p>
-            <p>Apabila terdapat kebaikan di dalamnya, segala puji bagi Allah. Apabila terdapat kekurangan dan kesalahan, itu berasal dari keterbatasan saya.</p>
-            <p>Saya memohon kepada Allah agar menjaga niat ini dari kesombongan, riya, dan keinginan untuk mendapatkan pujian.</p>
-            <p>Semoga Allah menerima wakaf ini, meridai setiap langkahnya, dan menjadikannya jalan kebaikan bagi sesama.</p>
-            <p><strong>Aamiin ya Rabbal ‘alamin.</strong></p>
-            <div class="signature">
-              <p>Hanif Ahdi Fiddini</p>
-              <time datetime="2026-11-25">Indonesia, 25 November 2026</time>
-            </div>
-          </div>
+          <h2 class="section-title" id="id-intent-title">WIJOYO AGNOSTIC — Wakaf yang Melampaui Waktu dan Melampaui Keyakinan</h2>
+          <p class="prose letter" id="founder-id">Sejak ribuan tahun lalu, tradisi wakaf dikenal lintas peradaban sebagai jalan mengabadikan kebaikan bagi sesama. Wakaf sejati lahir bukan dari sisa yang tak terpakai, melainkan dari karya paling utuh yang mampu dipersembahkan. WIJOYO AGNOSTIC menjaga pokok ilmu, arsitektur, dan disiplin pembuktian agar tetap hidup, jernih, serta terbuka bagi seluruh umat manusia tanpa memandang bangsa, bahasa, maupun keyakinan—semoga mengundang lebih banyak hati untuk ikut mewakafkan karya terbaiknya lintas generasi.</p>
         </div>
       </section>
 
@@ -595,39 +569,8 @@
 
       <section class="section" id="en-intent" aria-labelledby="en-intent-title">
         <div class="wrap split">
-          <div>
-            <h2 class="section-title" id="en-intent-title">Waqf Intention and Stewardship</h2>
-            <p class="definition">A waqf is a charitable endowment. Here, knowledge is entrusted to others to learn from, use, and carry forward.</p>
-          </div>
-          <div class="prose letter" id="founder-en">
-            <p class="opening"><strong>In the name of Allah, the Most Compassionate, the Most Merciful.</strong></p>
-            <p>All praise is due to Allah, Glorified and Exalted, for every blessing and opportunity, and for the little knowledge He has entrusted to me.</p>
-            <p>With all my limitations and shortcomings, I intend to dedicate this knowledge as a waqf solely for the sake of Allah, Glorified and Exalted. May what little I have offer benefit to others and become an unending act of charity.</p>
-            <h3>For My Father, Hadi Wijoyo Kusumo</h3>
-            <p>May Allah accept this intention as an act of devotion from a son to his father. May every benefit that comes from this knowledge be a means of goodness for him.</p>
-            <h3>For My Mother, Jasmi Atin</h3>
-            <p>For my mother, who gave birth to me, raised me, cared for me, and has always prayed for me.</p>
-            <p>Nothing can repay a mother's love and prayers. May Allah, in His grace, make every benefit from this waqf an additional reward for her.</p>
-            <h3>For Myself</h3>
-            <p>May Allah forgive all my shortcomings and mistakes.</p>
-            <p>My only hope is that the knowledge entrusted to me will live on when my life comes to an end. May Allah give others the opportunity to study it, improve it, and carry it forward into something of greater benefit.</p>
-            <h3>For My Three Daughters</h3>
-            <p>As your father, I wish to leave you a little knowledge and this message. Be faithful to what is entrusted to you, remain humble as you go through life, and strive to be of benefit to others.</p>
-            <p>May Allah guide you in caring for and carrying forward this good work.</p>
-            <h3>For My Wife</h3>
-            <p>Thank you for your patience, your prayers, and your willingness to stand beside me in times of joy and sorrow.</p>
-            <p>May Allah reward her for every kindness and grant her a share of the reward from every benefit that comes through this waqf.</p>
-            <h3>For All People</h3>
-            <p>May anyone who needs this knowledge be able to learn from it and use it, regardless of nationality, language, or background.</p>
-            <p>For any goodness in it, all praise belongs to Allah. Any shortcomings or mistakes come from my own limitations.</p>
-            <p>I ask Allah to protect this intention from pride, from doing good for show, and from seeking praise.</p>
-            <p>May Allah accept this waqf, be pleased with every step, and make it a means of goodness for others.</p>
-            <p><strong>Amen, O Lord of all worlds.</strong></p>
-            <div class="signature">
-              <p>Hanif Ahdi Fiddini</p>
-              <time datetime="2026-11-25">Indonesia, 25 November 2026</time>
-            </div>
-          </div>
+          <h2 class="section-title" id="en-intent-title">WIJOYO AGNOSTIC — An Endowment Beyond Time, Beyond Creed</h2>
+          <p class="prose letter" id="founder-en">Across millennia and diverse traditions, an endowment has stood as a timeless way to preserve goodness for humanity. A true endowment is never built from leftovers, but from the finest, most complete work one has to offer. WIJOYO AGNOSTIC keeps core knowledge, architecture, and disciplined verification alive, clear, and accessible to all of humanity regardless of nation, language, or creed—inviting many more hearts to endow their finest work for generations to come.</p>
         </div>
       </section>
 
@@ -944,6 +887,10 @@
           <p lang="en">Preserving the trust, safeguarding knowledge, sustaining its benefits.</p>
         </section>
       </div>
+    </div>
+    <div class="wrap footer-dedication">
+      <p lang="id" data-panel="id"><strong>Catatan Dedikasi</strong> — Wakaf ini diniatkan tulus demi kemaslahatan umat manusia, sebagai bakti untuk Ayahanda Hadi Wijoyo Kusumo dan Ibunda Jasmi Atin, serta doa dan amanah kebaikan bagi istri dan ketiga putri tercinta. — Hanif Ahdi Fiddini, Indonesia (<time datetime="2026-11-25">25 November 2026</time>)</p>
+      <p lang="en" data-panel="en" hidden><strong>Dedication Note</strong> — This endowment is sincerely dedicated to the benefit of humanity, in devotion to father Hadi Wijoyo Kusumo and mother Jasmi Atin, and as a prayer of enduring goodness for a beloved wife and three daughters. — Hanif Ahdi Fiddini, Indonesia (<time datetime="2026-11-25">25 November 2026</time>)</p>
     </div>
   </footer>
 
