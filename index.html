@@ -103,6 +103,22 @@
     .prose { max-width: 68ch; }
     .prose > * + * { margin-block-start: 1em; }
     .letter { font-family: var(--serif); font-size: clamp(1.13rem, 1.65vw, 1.27rem); line-height: 1.62; }
+    .intent-layout { text-align: center; }
+    .intent-layout .section-title {
+      width: 100%;
+      font-size: clamp(1rem, 2.45vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    .intent-layout .section-title::after { margin-inline: auto; }
+    .intent-layout .letter {
+      margin: clamp(1.25rem, 3vw, 2.25rem) auto 0;
+      font-size: clamp(1rem, 1.65vw, 1.27rem);
+    }
+    @media (max-width: 23rem) {
+      .intent-layout .section-title { font-size: clamp(.875rem, 4.375vw, 1rem); }
+    }
 
     .catalog { background: var(--tint); }
     .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-block-start: 2.25rem; }
@@ -285,7 +301,7 @@
       </nav>
 
       <section class="section" id="id-intent" aria-labelledby="id-intent-title">
-        <div class="wrap split">
+        <div class="wrap intent-layout">
           <h2 class="section-title" id="id-intent-title">WIJOYO AGNOSTIC — Wakaf yang Melampaui Waktu dan Melampaui Keyakinan</h2>
           <p class="prose letter" id="founder-id">Sejak ribuan tahun lalu, tradisi wakaf dikenal lintas peradaban sebagai jalan mengabadikan kebaikan bagi sesama. Wakaf sejati lahir bukan dari sisa yang tak terpakai, melainkan dari karya paling utuh yang mampu dipersembahkan. WIJOYO AGNOSTIC menjaga pokok ilmu, arsitektur, dan disiplin pembuktian agar tetap hidup, jernih, serta terbuka bagi seluruh umat manusia tanpa memandang bangsa, bahasa, maupun keyakinan—semoga mengundang lebih banyak hati untuk ikut mewakafkan karya terbaiknya lintas generasi.</p>
         </div>
@@ -608,7 +624,7 @@
       </nav>
 
       <section class="section" id="en-intent" aria-labelledby="en-intent-title">
-        <div class="wrap split">
+        <div class="wrap intent-layout">
           <h2 class="section-title" id="en-intent-title">WIJOYO AGNOSTIC — An Endowment Beyond Time, Beyond Creed</h2>
           <p class="prose letter" id="founder-en">Across millennia and diverse traditions, an endowment has stood as a timeless way to preserve goodness for humanity. A true endowment is never built from leftovers, but from the finest, most complete work one has to offer. WIJOYO AGNOSTIC keeps core knowledge, architecture, and disciplined verification alive, clear, and accessible to all of humanity regardless of nation, language, or creed—inviting many more hearts to endow their finest work for generations to come.</p>
         </div>
