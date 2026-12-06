@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123D32">
-  <meta name="description" content="WIJOYO KUSUMO. Wakaf Ilmu dan Teknologi. Dari Indonesia untuk Kemanusiaan.">
-  <title>WIJOYO KUSUMO | Wakaf Ilmu dan Teknologi</title>
+  <meta name="description" content="WIJOYO AGNOSTIC. Wakaf Ilmu dan Teknologi. Dari Indonesia untuk Kemanusiaan.">
+  <title>WIJOYO AGNOSTIC | Wakaf Ilmu dan Teknologi</title>
   <style>
     :root {
       color-scheme: light;
@@ -72,22 +72,32 @@
       mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
     }
     .hero-inner {
-      height: calc(100vh - 4.75rem - 1px);
-      height: calc(100svh - 4.75rem - 1px);
-      min-height: min-content;
-      padding-block: clamp(1rem, 2.5vw, 2.5rem);
+      min-height: calc(100vh - 4.75rem - 1px);
+      min-height: calc(100svh - 4.75rem - 1px);
+      padding-block: clamp(3rem, 9vh, 7rem);
       display: grid;
-      grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
-      gap: clamp(.75rem, 2vw, 1.5rem);
+      place-items: center;
     }
-    .hero-copy { position: relative; z-index: 1; }
-    .hero h1 { color: var(--ivory); font-size: clamp(1.75rem, 3.6vw, 3.5rem); letter-spacing: -.038em; line-height: .97; }
-    .hero-subtitle { color: var(--ivory); font-family: var(--serif); font-size: clamp(1.05rem, 2vw, 1.45rem); margin-block: .5rem .2rem; }
-    .hero-tagline { color: #E1D5BA; font-size: clamp(1rem, 1.8vw, 1.14rem); }
-    .hero-rule { width: 4rem; height: 2px; background: var(--gold); margin-block: .75rem .55rem; }
-    .hero-message { place-self: center; text-align: center; text-shadow: 0 2px 12px #051716, 0 1px 3px #051716; }
-    .hero-message h2 { color: inherit; font-size: clamp(2.5rem, 6.4vw, 5.75rem); text-wrap: balance; }
-    .hero-message p { max-width: 48ch; margin: .8rem auto 0; font: clamp(1rem, 2vw, 1.45rem)/1.5 var(--serif); text-wrap: pretty; }
+    .hero-message {
+      color: #F8F6F0;
+      text-align: center;
+      text-shadow: 0 2px 12px #051716, 0 1px 3px #051716;
+    }
+    .hero-message h1 {
+      color: inherit;
+      font-size: clamp(1.65rem, 7.65vw, 6.125rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: .045em;
+      text-wrap: balance;
+    }
+    .hero-message-subtitle {
+      margin-block-start: clamp(.7rem, 1.6vw, 1.25rem);
+      color: #D4C4A1;
+      font: clamp(.69rem, 1.35vw, 1.05rem)/1.6 var(--serif);
+      letter-spacing: .16em;
+      text-wrap: balance;
+    }
 
     .contents { background: var(--ivory); border-block-end: 1px solid var(--line); }
     .contents ul { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; list-style: none; padding: .55rem 0; margin-block: 0; }
@@ -209,28 +219,25 @@
       .languages button { padding-inline: .48rem; }
     }
 
-    @media (max-height: 46rem) {
-      .hero-inner { grid-template-rows: auto 1fr; }
-    }
-
     @media print {
       .masthead, .contents, .skip { display: none; }
       .hero, .continuity { background: white; color: black; }
-      .hero h1, .hero-subtitle, .hero-tagline, .continuity h2 { color: black; }
+      .continuity h2 { color: black; }
       .hero-inner, .section { min-height: 0; padding-block: 1.5rem; }
       .hero::before, .hero::after { display: none; }
-      .hero-inner { display: block; height: auto; }
-      .hero-message { margin-block-start: 1.25rem; text-shadow: none; }
+      .hero-message { color: black; text-shadow: none; }
+      .hero-message-subtitle { color: inherit; }
       .tech { break-inside: avoid; }
     }
   </style>
 <link rel="stylesheet" href="assets/tanya-wijoyo-universal/tanya-wijoyo-widget.css" data-tanya-wijoyo-style>
 <script src="assets/tanya-wijoyo-universal/tanya-wijoyo-widget.js" defer></script>
   <style>
-    .hero-demo-entry { margin-top: .75rem; }
+    .home-actions { padding-block: 1.25rem; border-block-end: 1px solid var(--line); background: var(--paper); }
+    .home-actions .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
     .hero-demo-entry a { display: inline-block; max-width: 100%; padding: .8rem 1rem; border: 1px solid #F1DFB4; border-radius: .35rem; background: #F1DFB4; color: #242018; font-size: .875rem; font-weight: 700; text-decoration: none; }
     .hero-demo-entry a:hover { background: #fff4da; color: #242018; }
-    .hero-demo-entry a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .hero-demo-entry a:focus-visible { outline-color: var(--green); }
     .hero-google-login,
     .hero-google-login .g_id_signin {
       width: fit-content;
@@ -239,12 +246,11 @@
       border: 0;
       outline: none;
     }
-    .hero-google-login { margin-block-start: .85rem; }
-    .hero-google-login-label { margin-block-end: .35rem; color: #E1D5BA; font-size: .875rem; font-weight: 650; }
+    .hero-google-login-label { margin-block-end: .35rem; color: var(--green); font-size: .875rem; font-weight: 650; }
     .hero-google-login .action { cursor: pointer; }
     .hero-google-login [role="status"] { font-size: .875rem; }
     .hero-google-login [role="status"]:not(:empty) { margin-block-start: .35rem; }
-    @media print { .hero-demo-entry, .hero-google-login { display: none; } }
+    @media print { .home-actions { display: none; } }
   </style>
   <script src="https://accounts.google.com/gsi/client?hl=id" async></script>
 </head>
@@ -263,31 +269,28 @@
     <div id="panel-id" lang="id" data-panel="id">
       <header class="hero">
         <div class="wrap hero-inner">
-          <div class="hero-copy">
-            <h1>WIJOYO KUSUMO</h1>
-            <p class="hero-subtitle">Wakaf Ilmu dan Teknologi</p>
-            <div class="hero-rule" aria-hidden="true"></div>
-            <p class="hero-tagline">Dari Indonesia untuk Kemanusiaan</p>
-            <p class="hero-demo-entry"><a href="./demo/#demo-options">MULAI DEMONSTRASI &amp; PEMBUKTIAN</a></p>
-            <div class="hero-google-login" role="group" aria-label="Login dengan Google WIJOYO AGNOSTIC">
-              <p class="hero-google-login-label">WIJOYO AGNOSTIC</p>
-              <div id="g_id_onload"
-                data-client_id="428393149733-kvkhgg0ifb7lkpgs2kda2h12ht6ltki9.apps.googleusercontent.com"
-                data-callback="handleWijoyoGoogleSignIn" data-ux_mode="popup" data-auto_prompt="false"></div>
-              <div id="wijoyo-google-signin" class="g_id_signin" tabindex="-1"
-                data-type="standard" data-text="signin_with" data-locale="id" data-width="224"
-                data-click_listener="handleWijoyoGoogleClick"></div>
-              <button id="wijoyo-google-signout" class="action" type="button" hidden>Keluar</button>
-              <p id="wijoyo-google-login-status" role="status"></p>
-            </div>
-          </div>
-          <div class="hero-message" lang="id">
-            <h2>WIJOYO - TRUST HOUSE</h2>
-            <p>Amanah melepas ilmu agar ilmu tidak tertahan, membebaskan ilmu, agar ilmu tidak mati dengan pemiliknya.</p>
-            <p>Amanah ini diteruskan untuk manusia.</p>
+          <div class="hero-message" lang="en">
+            <h1>WIJOYO AGNOSTIC</h1>
+            <p class="hero-message-subtitle">AN ENDOWMENT BEYOND TIME, BEYOND CREED</p>
           </div>
         </div>
       </header>
+      <div class="home-actions">
+        <div class="wrap">
+          <p class="hero-demo-entry"><a href="./demo/#demo-options">MULAI DEMONSTRASI &amp; PEMBUKTIAN</a></p>
+          <div class="hero-google-login" role="group" aria-label="Login dengan Google WIJOYO AGNOSTIC">
+            <p class="hero-google-login-label">WIJOYO AGNOSTIC</p>
+            <div id="g_id_onload"
+              data-client_id="428393149733-kvkhgg0ifb7lkpgs2kda2h12ht6ltki9.apps.googleusercontent.com"
+              data-callback="handleWijoyoGoogleSignIn" data-ux_mode="popup" data-auto_prompt="false"></div>
+            <div id="wijoyo-google-signin" class="g_id_signin" tabindex="-1"
+              data-type="standard" data-text="signin_with" data-locale="id" data-width="224"
+              data-click_listener="handleWijoyoGoogleClick"></div>
+            <button id="wijoyo-google-signout" class="action" type="button" hidden>Keluar</button>
+            <p id="wijoyo-google-login-status" role="status"></p>
+          </div>
+        </div>
+      </div>
       <nav class="contents" aria-label="Isi halaman">
         <ul class="wrap">
           <li><a href="#id-intent">Niat Wakaf</a></li>
@@ -597,20 +600,17 @@
     <div id="panel-en" lang="en" data-panel="en" hidden>
       <header class="hero">
         <div class="wrap hero-inner">
-          <div class="hero-copy">
-            <h1>WIJOYO KUSUMO</h1>
-            <p class="hero-subtitle">Knowledge and Technology Waqf</p>
-            <div class="hero-rule" aria-hidden="true"></div>
-            <p class="hero-tagline">From Indonesia to Humanity</p>
-            <p class="hero-demo-entry"><a href="./demo/#demo-options">MULAI DEMONSTRASI &amp; PEMBUKTIAN</a></p>
-          </div>
-          <div class="hero-message" lang="id">
-            <h2>WIJOYO - TRUST HOUSE</h2>
-            <p>Amanah melepas ilmu agar ilmu tidak tertahan, membebaskan ilmu, agar ilmu tidak mati dengan pemiliknya.</p>
-            <p>Amanah ini diteruskan untuk manusia.</p>
+          <div class="hero-message" lang="en">
+            <h1>WIJOYO AGNOSTIC</h1>
+            <p class="hero-message-subtitle">AN ENDOWMENT BEYOND TIME, BEYOND CREED</p>
           </div>
         </div>
       </header>
+      <div class="home-actions">
+        <div class="wrap">
+          <p class="hero-demo-entry"><a href="./demo/#demo-options">MULAI DEMONSTRASI &amp; PEMBUKTIAN</a></p>
+        </div>
+      </div>
       <nav class="contents" aria-label="On this page">
         <ul class="wrap">
           <li><a href="#en-intent">Waqf Intention</a></li>
@@ -958,8 +958,8 @@
     function showLanguage(language) {
       document.documentElement.lang = language;
       document.title = language === "en"
-        ? "WIJOYO KUSUMO | Knowledge and Technology Waqf"
-        : "WIJOYO KUSUMO | Wakaf Ilmu dan Teknologi";
+        ? "WIJOYO AGNOSTIC | Knowledge and Technology Waqf"
+        : "WIJOYO AGNOSTIC | Wakaf Ilmu dan Teknologi";
       skipLink.textContent = language === "en" ? "Skip to content" : "Lewati ke isi";
       panels.forEach(panel => { panel.hidden = panel.dataset.panel !== language; });
       languageButtons.forEach(button => {
