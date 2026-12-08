@@ -43,7 +43,8 @@
 
     .masthead { background: var(--ivory); border-block-end: 1px solid var(--line); position: sticky; inset-block-start: 0; z-index: 2; }
     .masthead-inner { min-height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .wordmark { font-family: var(--serif); font-weight: 700; font-size: clamp(.9rem, 2.1vw, 1.18rem); letter-spacing: .08em; text-decoration: none; }
+    .wordmark { --wordmark-height: 44px; flex: none; padding-block: .25rem; }
+    .wordmark img { display: block; width: calc(var(--wordmark-height) * 2.6); height: var(--wordmark-height); object-fit: cover; }
     .languages { display: flex; gap: .2rem; padding: .2rem; border: 1px solid var(--line); border-radius: .45rem; }
     .languages button { cursor: pointer; color: var(--green); background: transparent; border: 0; border-radius: .26rem; font-size: .875rem; padding: .33rem .7rem; }
     .languages [aria-pressed="true"] { background: var(--green); color: var(--ivory); }
@@ -209,6 +210,7 @@
 
     @media (max-width: 41rem) {
       .wrap { width: calc(100% - 2rem); }
+      .wordmark { --wordmark-height: 36px; }
       .contents ul { gap: .15rem 1rem; }
       .contents a { font-size: .86rem; }
       .catalog-grid, .footer-inner { grid-template-columns: 1fr; }
@@ -258,7 +260,9 @@
   <a class="skip" id="skip-link" href="#content">Lewati ke isi</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" href="#top">WIJOYO KUSUMO</a>
+      <a class="wordmark" href="/">
+        <img src="assets/logo-wijoyo-agnostic.png" alt="WIJOYO AGNOSTIC" width="1586" height="992">
+      </a>
       <div class="languages" role="group" aria-label="Bahasa / Language">
         <button type="button" data-language="id" lang="id" aria-pressed="true" aria-controls="panel-id">Indonesia</button>
         <button type="button" data-language="en" lang="en" aria-pressed="false" aria-controls="panel-en">English</button>
