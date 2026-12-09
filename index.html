@@ -41,10 +41,11 @@
     .skip { position: fixed; inset: .75rem auto auto .75rem; z-index: 3; background: var(--paper); padding: .6rem 1rem; }
     .skip:not(:focus) { clip-path: inset(50%); }
 
-    .masthead { background: var(--ivory); border-block-end: 1px solid var(--line); position: sticky; inset-block-start: 0; z-index: 2; }
-    .masthead-inner { min-height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .wordmark { --wordmark-height: 44px; flex: none; padding-block: .25rem; }
-    .wordmark img { display: block; width: calc(var(--wordmark-height) * 2.6); height: var(--wordmark-height); object-fit: cover; }
+    .masthead { background: var(--ivory); box-shadow: inset 0 -1px var(--line); position: sticky; inset-block-start: 0; z-index: 2; }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline-end: max(1.5rem, 50% - 37rem); }
+    .wordmark { --wordmark-height: 68px; flex: none; }
+    .wordmark:focus-visible { outline-color: var(--gold); outline-offset: -3px; }
+    .wordmark img { display: block; width: auto; height: var(--wordmark-height); }
     .languages { display: flex; gap: .2rem; padding: .2rem; border: 1px solid var(--line); border-radius: .45rem; }
     .languages button { cursor: pointer; color: var(--green); background: transparent; border: 0; border-radius: .26rem; font-size: .875rem; padding: .33rem .7rem; }
     .languages [aria-pressed="true"] { background: var(--green); color: var(--ivory); }
@@ -137,6 +138,7 @@
     .tech-title { display: flex; gap: .8rem; align-items: center; }
     .tech-title h3 { min-width: 0; overflow-wrap: anywhere; }
     .tech-icon { display: inline-grid; place-items: center; width: 2.65rem; height: 2.65rem; flex: 0 0 2.65rem; border: 1px solid var(--gold); color: var(--green); font: 1.37rem/1 Georgia, serif; }
+    .pemecah-logo { display: block; width: min(100%, 15rem); height: auto; margin-block-end: .8rem; }
     .tech-subtitle { margin-block-start: .55rem; color: var(--muted); font-size: .94rem; }
     .requirements { color: var(--muted); font-size: .9rem; }
     .requirements strong { color: var(--ink); }
@@ -210,7 +212,8 @@
 
     @media (max-width: 41rem) {
       .wrap { width: calc(100% - 2rem); }
-      .wordmark { --wordmark-height: 36px; }
+      .masthead-inner { padding-inline-end: 1rem; }
+      .wordmark { --wordmark-height: 56px; }
       .contents ul { gap: .15rem 1rem; }
       .contents a { font-size: .86rem; }
       .catalog-grid, .footer-inner { grid-template-columns: 1fr; }
@@ -259,9 +262,9 @@
 <body id="top">
   <a class="skip" id="skip-link" href="#content">Lewati ke isi</a>
   <header class="masthead">
-    <div class="wrap masthead-inner">
+    <div class="masthead-inner">
       <a class="wordmark" href="/">
-        <img src="assets/logo-wijoyo-agnostic.png" alt="WIJOYO AGNOSTIC" width="1586" height="992">
+        <img src="assets/logo.png" alt="WIJOYO AGNOSTIC" width="1600" height="1600">
       </a>
       <div class="languages" role="group" aria-label="Bahasa / Language">
         <button type="button" data-language="id" lang="id" aria-pressed="true" aria-controls="panel-id">Indonesia</button>
@@ -320,14 +323,17 @@
           <div class="catalog-grid">
             <article class="tech">
               <header>
-                <div class="tech-title"><span class="tech-icon" aria-hidden="true">◎</span><h3>PEMECAH BATU</h3></div>
+                <img class="pemecah-logo" src="Logo%20Pemecah%20Batu%20Wijoyo%20Kusumo.png" alt="Logo Pemecah Batu Wijoyo Kusumo" width="1536" height="1024">
+                <div class="tech-title"><h3>PEMECAH BATU</h3></div>
                 <p class="tech-subtitle" lang="en">Engineering Problem-Solving System</p>
               </header>
               <p>Metode untuk menghadapi masalah teknik, menemukan akar penyebabnya, menguji perbaikan, dan mencatat bukti yang bisa diperiksa kembali. Cocok untuk teknisi, tim TI, pelajar, dan pengelola sistem.</p>
               <p class="requirements"><strong>Persyaratan</strong> · Python 3, browser, dan terminal dengan <code>sh</code>.</p>
-              <p class="distribution available">Alat dan contoh tersedia dalam paket RUMAH.</p>
+              <p class="distribution available">Alat dan contoh tersedia dalam paket PEMECAH BATU - WAKAF.</p>
+              <p>Wakaf, gratis selamanya, bukan untuk dijual. Wakaf bebas digunakan siapa pun.</p>
+              <p class="requirements"><strong>SHA-256 ZIP</strong> <code>5f94e35d277a6086e88b032bad66e5f07b7244a4c46b1cadbca0fc46e020a539</code></p>
               <div class="actions">
-                <a class="action primary" href="RUMAH-INSTALL.zip" download>Unduh Installer RUMAH</a>
+                <a class="action primary" href="assets/installers/PEMECAH-BATU-WAKAF-2026-12-09.zip" download>Unduh Pemecah Batu - Wakaf</a>
                 <div class="action-links">
                   <a class="action" href="#id-pemecah-guide">Panduan Instalasi</a>
                   <a class="action" href="#id-pemecah-tech">Dokumentasi Teknis</a>
@@ -426,8 +432,8 @@
               <details id="id-pemecah-guide">
                 <summary>Panduan Instalasi</summary>
                 <div class="detail-content">
-                  <p>Siapkan Python 3, browser, dan terminal yang mendukung <code>sh</code>. Unduh dan ekstrak paket RUMAH, lalu ikuti langkah <a href="#id-rumah-guide">pemasangan RUMAH</a>. Paket bersama ini menyediakan alat dan contoh alur kerja Pemecah Batu.</p>
-                  <p>Buka basis pengetahuan lokal dan mulai dengan contoh pemeriksaan jaringan atau printer. Gunakan lingkungan dan data uji yang diizinkan.</p>
+                  <p><a href="assets/installers/PEMECAH-BATU-WAKAF-2026-12-09.zip" download>Unduh Pemecah Batu - Wakaf</a>, lalu ekstrak paket PEMECAH BATU - WAKAF. Pilih program untuk Linux (amd64 atau arm64) atau Windows (amd64).</p>
+                  <p>Ikuti <code>README-WAKAF.txt</code> di dalam paket. Sebelum menjalankan program, cocokkan SHA-256-nya dengan <code>SHA256SUMS.txt</code>.</p>
                 </div>
               </details>
               <details id="id-pemecah-tech">
@@ -640,14 +646,17 @@
           <div class="catalog-grid">
             <article class="tech">
               <header>
-                <div class="tech-title"><span class="tech-icon" aria-hidden="true">◎</span><h3>PEMECAH BATU</h3></div>
+                <img class="pemecah-logo" src="Logo%20Pemecah%20Batu%20Wijoyo%20Kusumo.png" alt="Logo Pemecah Batu Wijoyo Kusumo" width="1536" height="1024">
+                <div class="tech-title"><h3>PEMECAH BATU</h3></div>
                 <p class="tech-subtitle">Engineering Problem-Solving System</p>
               </header>
               <p>A method for facing engineering problems directly, finding root causes, testing repairs, and recording evidence others can review. It is intended for technicians, IT teams, learners, and system operators.</p>
               <p class="requirements"><strong>Requirements</strong> · Python 3, a browser, and a terminal with <code>sh</code>.</p>
-              <p class="distribution available">Tools and examples available in the RUMAH package.</p>
+              <p class="distribution available">Tools and examples are available in the PEMECAH BATU - WAKAF package.</p>
+              <p>Waqf, free forever, and never for sale. Anyone may use it freely.</p>
+              <p class="requirements"><strong>ZIP SHA-256</strong> <code>5f94e35d277a6086e88b032bad66e5f07b7244a4c46b1cadbca0fc46e020a539</code></p>
               <div class="actions">
-                <a class="action primary" href="RUMAH-INSTALL.zip" download>Download RUMAH Installer</a>
+                <a class="action primary" href="assets/installers/PEMECAH-BATU-WAKAF-2026-12-09.zip" download>Download Pemecah Batu - Wakaf</a>
                 <div class="action-links">
                   <a class="action" href="#en-pemecah-guide">Installation Guide</a>
                   <a class="action" href="#en-pemecah-tech">Technical Documentation</a>
@@ -746,8 +755,8 @@
               <details id="en-pemecah-guide">
                 <summary>Installation Guide</summary>
                 <div class="detail-content">
-                  <p>You need Python 3, a browser, and a terminal with <code>sh</code>. Download and extract the RUMAH package, then follow the <a href="#en-rumah-guide">RUMAH installation guide</a>. The shared package provides tools and examples for the Pemecah Batu workflow.</p>
-                  <p>Open the local knowledge base and start with a network or printer inspection example. Use an authorized environment and test data.</p>
+                  <p><a href="assets/installers/PEMECAH-BATU-WAKAF-2026-12-09.zip" download>Download Pemecah Batu - Wakaf</a>, then extract the PEMECAH BATU - WAKAF package. Choose the program for Linux (amd64 or arm64) or Windows (amd64).</p>
+                  <p>Follow <code>README-WAKAF.txt</code> in the package. Before running the program, verify its SHA-256 against <code>SHA256SUMS.txt</code>.</p>
                 </div>
               </details>
               <details id="en-pemecah-tech">
@@ -927,7 +936,7 @@
     <div class="wrap footer-inner">
       <div class="footer-identity" lang="en">
         <h2>WIJOYO KUSUMO</h2>
-        <p>Knowledge and Technology Waqf</p>
+        <p>INTERFAITH WAKAF - ETERNAL FOR THOUSANDS OF YEARS</p>
         <p>From Indonesia to Humanity</p>
         <p><time datetime="2026-11-25">25 November 2026</time></p>
       </div>
